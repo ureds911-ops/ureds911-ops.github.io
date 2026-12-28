@@ -1,281 +1,1152 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le Château クリスマスディナー</title>
-<meta name="claude:search" content="洋食レストランのクリスマス限定コースを紹介するランディングページ。ワインレッドと金と深緑の配色で、電飾が灯るクリスマスツリーが回る。コース、限定プラン、店内写真を見て、日時・コース・人数を選び予約内容を確認できる。Restaurant Christmas dinner landing page, LP.">
-<meta name="description" content="12月23日から25日の3日間だけのクリスマスコース。暖炉とキャンドル、生演奏とともに。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<style>
-:root{color-scheme:light;--wine:#560b18;--deep:#3b0610;--green:#12382b;--ivory:#fbf7ee;--ink:#2e1512;--gold:#e0b663;--pale:#f6dfa9;--bronze:#8a5a14;--red:#b3162b;
---serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--latin:Marcellus,"Times New Roman",serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--wine);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
-img{display:block;width:100%;height:100%;object-fit:cover}
-h1,h2,h3,p,ul,dl,dd,figure{margin:0}ul{padding:0;list-style:none}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.35;text-wrap:balance;word-break:auto-phrase}
-h2{font-size:clamp(28px,3.6vw,46px)}h3{font-size:clamp(20px,2vw,25px)}
-a{color:inherit}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
-.en{font:400 19px/1.3 var(--latin);color:var(--bronze);margin-bottom:6px}
-.dark{color:var(--ivory)}.dark .en{color:var(--gold)}
-.band{position:relative;overflow:clip;padding:clamp(56px,8vw,112px) max(5vw,20px)}
-.in{position:relative;max-width:1180px;margin:auto}
-.nw{display:inline-block}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:10px 32px;border:0;border-radius:99px;background:linear-gradient(#f8e3ae,#d5a549);color:#3b0610;font-family:inherit;font-weight:700;font-size:17px;line-height:1.4;text-decoration:none;cursor:pointer;box-shadow:0 0 0 1px #3b0610,0 0 0 3px var(--gold),0 14px 30px #0005;transition:transform .2s,filter .2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.btn svg{width:20px;height:20px;flex:none}
-.flakes{position:absolute;color:var(--gold);width:clamp(40px,7vw,96px);opacity:.75;pointer-events:none}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tashida | AIクリエイター × 技術コンサルタント</title>
+  <meta name="description" content="AIを活用した画像・Web/LP・PowerPoint・コンテンツ制作。水力発電分野の技術翻訳・現場通訳、ISO9001の実務経験を背景に、実際に使える成果物を制作します。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-header{position:sticky;top:0;z-index:9;background:var(--deep);color:var(--ivory);border-bottom:1px solid #e0b66366;display:flex;align-items:center;gap:8px 28px;padding:10px max(4vw,16px)}
-.logo{font:400 25px/1 var(--latin);color:var(--gold);text-decoration:none;margin-right:auto;white-space:nowrap}
-.logo small{display:block;font-size:13px;margin-bottom:4px}
-nav{display:flex;gap:26px}nav a{font:400 16px var(--latin);text-decoration:none;padding:12px 0}nav a:hover{color:var(--gold)}
-header .btn{min-height:46px;padding:6px 22px;font-size:15px;box-shadow:none}
+    :root {
+      --bg-deep:    #060d1a;
+      --bg-mid:     #0b1628;
+      --bg-card:    #0f1e35;
+      --accent:     #3b9eff;
+      --accent2:    #00d4ff;
+      --text-main:  #e8f0fe;
+      --text-sub:   #8aa4c8;
+      --border:     rgba(59,158,255,.18);
+      --grad:       linear-gradient(135deg, #3b9eff 0%, #00d4ff 100%);
+    }
 
-.hero{background:radial-gradient(ellipse at 78% 55%,#8a1a2c 0,transparent 45%),linear-gradient(#560b18,#42070f);color:var(--ivory);padding:34px max(1.6vw,12px) 20px}
-.frame{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);height:clamp(560px,calc(100vh - 170px),760px);max-width:1640px;margin:auto}
-.frame::before,.frame::after{content:"";position:absolute;pointer-events:none;z-index:3;border:2px solid var(--gold);inset:0}
-.frame::after{inset:8px;border-width:1px}
-.bow{position:absolute;z-index:4;top:-29px;left:50%;width:170px;margin-left:-85px}
-.shot{margin:9px 0 9px 9px;-webkit-mask:linear-gradient(90deg,#000 68%,transparent);mask:linear-gradient(90deg,#000 68%,transparent)}
-.shot img{object-position:40% 70%}
-.say{align-self:center;text-align:center;z-index:2;margin-inline:-26px}
-.say h1{font-size:clamp(32px,3.65vw,58px);font-weight:700;color:var(--pale);margin:16px 0 18px;text-shadow:0 2px 14px #2a030a}
-.when{font:400 clamp(20px,1.9vw,28px)/1.3 var(--latin);color:var(--gold)}
-.say .btn{margin:26px 0 14px;font-size:19px;min-height:66px;padding-inline:38px}
-.note{font-size:15px}
-.tree{position:relative}.tree canvas{position:absolute;inset:0;width:100%;height:100%}
-.tel{text-align:center;padding-top:16px;font-size:16px}.tel a{color:var(--pale);font-weight:700}
+    html { scroll-behavior: smooth; font-size: 18px; }
 
-#concept{background:var(--ivory)}
-.con{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.con figure{margin-left:calc(-1*max(0px,min(5vw,50vw - 590px)));aspect-ratio:1.62;box-shadow:14px 14px 0 var(--green)}
-.con p+p{margin-top:16px}.con h2{margin-bottom:22px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font:600 19px/1.5 var(--serif);color:var(--green)}
-.facts li{display:flex;gap:8px;align-items:center}.facts svg{width:20px;color:var(--bronze)}
+    body {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
 
-#menu{background:var(--wine)}
-.head{text-align:center;margin-bottom:clamp(30px,4vw,56px)}
-.courses{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
-.course{background:var(--ivory);color:var(--ink);display:flex;flex-direction:column;outline:1px solid var(--gold);outline-offset:6px}
-.course figure{aspect-ratio:1.92}.course>div{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;flex:1}
-.course h3{font:400 clamp(27px,3vw,37px)/1.2 var(--latin)}.course h3+p{font:600 17px var(--serif);color:var(--bronze)}
-.price{margin:14px 0;font:400 34px/1.2 var(--latin);color:var(--red)}.price small{font:500 15px "Zen Kaku Gothic New",sans-serif;color:var(--ink);margin-left:10px}
-.course li{padding:9px 0;border-top:1px solid #d9c9a4;font:600 17px/1.6 var(--serif)}
-.course .btn{margin-top:auto;width:100%;background:var(--red);color:#fff;border-radius:0;box-shadow:none}.course ul{margin-bottom:24px}
-details{max-width:780px;margin:44px auto 0;border-block:1px solid #e0b66399}
-summary{cursor:pointer;padding:16px 4px;font:600 18px var(--serif);color:var(--pale)}details p{padding:0 4px 20px}
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
 
-#plan{background:var(--ivory)}
-.plans{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,2.4vw,30px)}
-.plan{display:flex;flex-direction:column}.plan figure{flex:1;aspect-ratio:1.9}.plan:first-child{grid-row:span 2}.plan:first-child figure{aspect-ratio:auto;min-height:260px}
-.plan h3{margin-top:14px}.plan p{font-size:16px}
-.end{display:inline-block;margin-left:10px;padding:2px 10px;background:var(--ink);color:#fff;font:500 14px/1.6 "Zen Kaku Gothic New",sans-serif;vertical-align:middle}
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: rgba(6,13,26,.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700; font-size: 1.3rem;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: .04em; white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex; gap: 1.6rem; list-style: none; flex-wrap: nowrap;
+      min-width: 0; overflow-x: auto; scrollbar-width: none;
+    }  /* #6: 1行固定・幅が足りない場合は横スクロール */
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      color: var(--text-sub); text-decoration: none; font-size: .88rem;
+      white-space: nowrap; transition: color .2s;
+    }
+    .lang-switch { display: flex; gap: .5rem; flex-shrink: 0; margin-left: 1.5rem; }
+    .lang-switch a {
+      display: flex; align-items: center; gap: .3rem;
+      padding: .3rem .6rem; border-radius: .4rem;
+      font-size: .8rem; text-decoration: none; white-space: nowrap;
+      color: var(--text-sub); border: 1px solid transparent; transition: all .2s;
+    }
+    .lang-switch a.active { color: var(--text-main); border-color: var(--border); background: rgba(59,158,255,.08); }
+    .lang-switch a:not(.active):hover { color: var(--accent2); }
+    .nav-links a:hover { color: var(--accent2); }
 
-#ambiance{background:var(--green)}
-.mos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mos figure{aspect-ratio:.76}
+    /* ── Sections ── */
+    section { padding: clamp(4.5rem, 9vw, 6.5rem) clamp(1.5rem, 8vw, 8rem); }
 
-#access{background:radial-gradient(ellipse at 88% 50%,#8a1a2c 0,transparent 38%),var(--wine)}
-.res{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:stretch}
-form{background:var(--ivory);color:var(--ink);padding:clamp(20px,3.4vw,44px);outline:1px solid var(--gold);outline-offset:6px}
-fieldset{border:0;padding:0;margin:0 0 22px}legend,label.t{display:block;padding:0;margin-bottom:8px;font:600 18px var(--serif)}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#times{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-.opts label{position:relative;cursor:pointer}.opts input{position:absolute;opacity:0;inset:0}
-.opts span{display:grid;place-content:center;text-align:center;min-height:56px;padding:6px;border:1px solid #b79a5c;background:#fff;line-height:1.35;font-weight:500}
-.opts i{font-style:normal}.opts b{font:400 24px var(--latin)}.opts input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
-.two{display:grid;grid-template-columns:2fr 1fr;gap:16px}
-select{width:100%;min-height:52px;padding:8px 12px;border:1px solid #b79a5c;border-radius:0;background:#fff;color:var(--ink);font-family:inherit;font-weight:500;font-size:16px}
-.sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin:20px 0;padding-top:16px;border-top:1px solid #d9c9a4}.sum b{font:400 32px/1.2 var(--latin);color:var(--red)}
-form .btn{width:100%;background:var(--red);color:#fff;border-radius:0;box-shadow:none;font-size:18px}
-#done{margin-top:16px;padding:16px 18px;background:#f0e6cd}#done:empty{display:none}
-.res .tree{min-height:420px}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(44px,6vw,76px)}
-.info dt{font:600 17px var(--serif);color:var(--gold)}.info dd{margin-bottom:16px}.info dd a{font:400 32px/1.3 var(--latin);color:var(--pale);text-decoration:none}
-.way{width:100%;height:auto}
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .75rem;
+    }
+    h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      font-weight: 700; margin-bottom: 1rem; line-height: 1.3;
+    }
+    .section-divider {
+      width: 48px; height: 3px;
+      background: var(--grad); border-radius: 2px;
+      margin-bottom: 3rem;
+    }
 
-footer{background:var(--deep);color:var(--ivory);text-align:center;padding:48px 20px 40px;border-top:2px solid var(--gold)}
-footer nav{justify-content:center;flex-wrap:wrap;gap:4px 26px;margin:18px 0}footer .logo{font-size:32px}footer p{font-size:14px;color:#e9d8c4}
-.bar{display:none}
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 64px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(59,158,255,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(0,212,255,.05) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(59,158,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,158,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 1080px; }
+    .hero-flex { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
+    .hero-visual img { width: 100%; border-radius: 1rem; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,.4); display: block; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .35rem 1rem; border-radius: 2rem;
+      border: 1px solid var(--border);
+      background: rgba(59,158,255,.08);
+      font-size: .8rem; color: var(--accent2);
+      margin-bottom: 1.5rem; letter-spacing: .04em; white-space: nowrap;
+    }
+    .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
 
-@media(max-width:940px){
-header{flex-wrap:wrap;padding-bottom:0}header nav{order:3;width:100%;justify-content:space-between;gap:8px}html{scroll-padding-top:120px}
-.frame{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:clamp(230px,44vw,380px) auto}
-.shot{grid-area:1/1;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);margin-right:0}
-.tree{grid-area:1/2}.say{grid-area:2/1/3/3;margin:0;padding:18px 18px 34px}.say h1{font-size:clamp(28px,6.6vw,50px);margin:10px 0 12px}
-.res .tree{grid-area:auto}.con,.res,.info{grid-template-columns:minmax(0,1fr)}.res .tree{min-height:380px;order:-1}.con figure{margin:0 14px 0 0}}
-@media(max-width:640px){
-body{padding-bottom:68px}.courses,.plans{grid-template-columns:minmax(0,1fr)}.plan:first-child figure{aspect-ratio:1.9;min-height:0}.mos{grid-template-columns:1fr 1fr}
-header .btn{display:none}nav a{font-size:15px;padding:8px 0}.say .btn{margin-top:18px;padding-inline:26px;font-size:17px}.two{grid-template-columns:minmax(0,1fr)}
-.flakes{opacity:.35}.bar{position:fixed;z-index:10;inset:auto 0 0;display:grid;grid-template-columns:1fr 1.7fr;border-top:1px solid var(--gold)}
-.bar a{display:grid;place-content:center;min-height:62px;text-decoration:none;font-weight:700;background:var(--deep);color:var(--pale)}.bar a+a{background:linear-gradient(#f8e3ae,#d5a549);color:#3b0610}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700; line-height: 1.1; margin-bottom: 1rem;
+    }
+    h1 .name { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--text-sub); margin-bottom: 2rem; line-height: 1.9;
+    }
+    .hero-sub span {
+      display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    /* #6: hero-tags を1行に収める */
+    .hero-tags {
+      display: flex; flex-wrap: nowrap; gap: .55rem; margin-bottom: 2.5rem;
+      overflow-x: auto; padding-bottom: 2px;
+    }
+    .tag {
+      padding: .28rem .85rem; border-radius: .4rem;
+      border: 1px solid var(--border);
+      font-size: .82rem; color: var(--text-sub);
+      background: rgba(255,255,255,.02); white-space: nowrap; flex-shrink: 0;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+    .btn {
+      display: inline-block; padding: .78rem 1.9rem; border-radius: .5rem;
+      font-size: .95rem; font-weight: 600; text-decoration: none;
+      transition: all .25s;
+    }
+    .btn-primary {
+      background: var(--grad); color: #fff;
+      box-shadow: 0 4px 24px rgba(59,158,255,.3);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 32px rgba(59,158,255,.5); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text-main);
+      background: rgba(255,255,255,.03);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* #1: 選ばれる２つの理由カード */
+    .hero-reasons { margin-top: 1rem; }
+    .reasons-title {
+      font-size: .8rem; font-weight: 600; color: var(--accent);
+      letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .reasons-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 720px; }
+    .reason-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: .75rem; padding: 1.2rem 1.4rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color .2s;
+    }
+    .reason-card:hover { border-color: var(--accent); }
+    .reason-num {
+      font-family: 'Inter', sans-serif; font-size: 1.8rem; font-weight: 700; line-height: 1;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      flex-shrink: 0; min-width: 36px;
+    }
+    .reason-card strong { font-size: .9rem; display: block; margin-bottom: .4rem; }
+    .reason-card ul { padding-left: 1.1rem; }
+    .reason-card li { font-size: .82rem; color: var(--text-sub); line-height: 1.65; margin-bottom: .25rem; }
+    .reason-card p { font-size: .82rem; color: var(--text-sub); line-height: 1.65; }
+    .reason-link {
+      font-size: .78rem; color: var(--accent);
+      text-decoration: none; display: inline-flex; align-items: center; gap: .3rem;
+    }
+    .reason-link:hover { color: var(--accent2); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg-deep); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .about-text p { color: var(--text-sub); margin-bottom: 1.15rem; font-size: 1rem; }
+    .about-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 1rem; }
+    .highlight-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: .75rem; padding: 1.2rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .highlight-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .highlight-card .number {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.35rem; font-weight: 700; white-space: nowrap;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .highlight-card p { font-size: .85rem; color: var(--text-sub); margin-top: .3rem; white-space: nowrap; }
+
+    /* ── WHY CHOOSE THESE TEMPLATES ── */
+    #why-templates { background: var(--bg-mid); }
+
+    /* ── WHAT'S INCLUDED ── */
+    #whats-included { background: var(--bg-mid); }
+    .icon-check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: .85rem; }
+
+    /* ── MID-PAGE CTA ── */
+    #gumroad-cta { background: var(--bg-mid); }
+
+    /* ── TRANSLATION PORTFOLIO ── */
+    #translation { background: var(--bg-mid); }
+
+    /* ── PROJECTS / TEMPLATES ── */
+    #templates { background: var(--bg-deep); }
+    .project-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 1rem; overflow: hidden;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .project-card:hover {
+      border-color: var(--accent); transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(59,158,255,.12);
+    }
+    .project-visual {
+      height: 210px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .project-visual.theme-tech {
+      background: linear-gradient(135deg, #0a1628 0%, #0d2340 50%, #0a1628 100%);
+    }
+    .project-visual.theme-corp {
+      background: linear-gradient(135deg, #08101e 0%, #0f1e35 50%, #08101e 100%);
+    }
+
+    /* Gallery (lightbox対応) */
+    .project-gallery { background: #060d1a; cursor: zoom-in; height: 230px; }
+    .gallery-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      opacity: 0; transition: opacity .45s ease;
+    }
+    .gallery-img.active { opacity: 1; }
+    .gallery-lb-link {
+      position: absolute; inset: 0; z-index: 2; display: block;
+    }
+    .gallery-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(6,13,26,.65); border: 1px solid var(--border); color: var(--text-main);
+      width: 30px; height: 30px; border-radius: 50%;
+      cursor: pointer; font-size: 1rem; z-index: 4;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, border-color .2s; line-height: 1;
+    }
+    .gallery-btn:hover { background: rgba(59,158,255,.5); border-color: var(--accent); }
+    .gallery-prev { left: 8px; }
+    .gallery-next { right: 8px; }
+    .gallery-dots {
+      position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 5px; z-index: 4;
+    }
+    .gallery-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,.3); cursor: pointer;
+      transition: background .2s, transform .2s; border: none;
+    }
+    .gallery-dot.active { background: var(--accent2); transform: scale(1.3); }
+    .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      background: linear-gradient(transparent, rgba(6,13,26,.85));
+      padding: .5rem .75rem .35rem;
+      font-size: .75rem; color: var(--text-sub); letter-spacing: .04em;
+      text-align: center; pointer-events: none;
+    }
+    .gallery-hint {
+      position: absolute; top: 10px; right: 44px; z-index: 4;
+      background: rgba(59,158,255,.18); border: 1px solid var(--border);
+      color: var(--accent2); font-size: .68rem; padding: .2rem .55rem;
+      border-radius: 2rem; pointer-events: none;
+    }
+    .badge-new {
+      position: absolute; top: 12px; right: 12px; z-index: 4;
+      background: var(--grad); color: #fff;
+      font-size: .68rem; font-weight: 700; padding: .2rem .6rem;
+      border-radius: 2rem; letter-spacing: .08em;
+    }
+    .project-body { padding: 1.6rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .9rem; }
+    .ptag {
+      font-size: .75rem; padding: .2rem .55rem; border-radius: .3rem;
+      background: rgba(59,158,255,.1); color: var(--accent);
+      border: 1px solid rgba(59,158,255,.2);
+    }
+    .project-body h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+    .project-body p { font-size: 1rem; color: var(--text-sub); line-height: 1.7; }
+    .project-features { margin-top: 1rem; display: flex; flex-direction: column; gap: .4rem; }
+    .feature-row {
+      display: flex; align-items: flex-start; gap: .55rem;
+      font-size: 1rem; color: var(--text-sub);
+    }
+    .feature-row::before {
+      content: ''; width: 5px; height: 5px; border-radius: 50%; margin-top: .55rem;
+      background: var(--accent2); flex-shrink: 0;
+    }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+
+    /* #3: AIコンサルタント比較カード */
+    .compare-box {
+      margin-top: 1rem; border-radius: .6rem; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .compare-row { display: grid; grid-template-columns: 1fr 1fr; }
+    .compare-col {
+      padding: .9rem 1rem; font-size: .8rem; line-height: 1.6;
+    }
+    .compare-col.before {
+      background: rgba(255,100,100,.05); border-right: 1px solid var(--border);
+    }
+    .compare-col.after { background: rgba(59,158,255,.06); }
+    .compare-label {
+      font-size: .68rem; font-weight: 700; letter-spacing: .1em;
+      margin-bottom: .4rem;
+    }
+    .compare-label.before-lbl { color: #ff6b6b; }
+    .compare-label.after-lbl { color: var(--accent2); }
+    .compare-col p { color: var(--text-sub); font-size: .78rem; }
+    .compare-col code {
+      display: block; background: rgba(0,0,0,.3); border-radius: .3rem;
+      padding: .5rem .7rem; font-size: .75rem; color: #b4c8e8;
+      margin-top: .4rem; font-family: 'Courier New', monospace; line-height: 1.5;
+    }
+
+    /* #7: 翻訳実績テーブル */
+    .translation-record {
+      margin-top: 1rem;
+    }
+    .trans-stats { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .8rem; }
+    .trans-stat {
+      background: rgba(59,158,255,.08); border: 1px solid var(--border);
+      border-radius: .4rem; padding: .35rem .75rem;
+      font-size: .82rem;
+    }
+    .trans-stat strong { color: var(--accent2); }
+    .trans-table-wrap { overflow-x: auto; border-radius: .5rem; border: 1px solid var(--border); }
+    .trans-table {
+      width: 100%; border-collapse: collapse; font-size: .9rem;
+    }
+    .trans-table th {
+      background: rgba(59,158,255,.12); color: var(--accent);
+      padding: .5rem .7rem; text-align: left; white-space: nowrap;
+      font-size: .72rem; letter-spacing: .06em; border-bottom: 1px solid var(--border);
+    }
+    .trans-table td {
+      padding: .42rem .7rem; color: var(--text-sub);
+      border-bottom: 1px solid rgba(59,158,255,.07); white-space: nowrap;
+    }
+    .trans-table tr:last-child td { border-bottom: none; }
+    .trans-table tr:hover td { background: rgba(59,158,255,.04); }
+    .ej { color: #5bc8ff; font-weight: 600; }
+    .je { color: #ff9a5c; font-weight: 600; }
+    .trans-pdf-link {
+      display: inline-flex; align-items: center; gap: .4rem;
+      margin-top: .75rem; font-size: .82rem; color: var(--accent);
+      text-decoration: none; border: 1px solid var(--border);
+      padding: .35rem .85rem; border-radius: .4rem;
+      transition: border-color .2s, color .2s;
+    }
+    .trans-pdf-link:hover { border-color: var(--accent); color: var(--accent2); }
+
+    /* ── シリーズショーケース ── */
+    .series-showcase {
+      margin-top: 3rem;
+      /* セクションの横パディングを打ち消してビューポート幅まで拡張 */
+      margin-left:  calc(-1 * clamp(1.5rem, 8vw, 8rem));
+      margin-right: calc(-1 * clamp(1.5rem, 8vw, 8rem));
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: none; border-right: none;
+      border-radius: 0; overflow: hidden;
+    }
+    .series-showcase-header { padding: 1.2rem clamp(1.5rem, 8vw, 8rem) .5rem; }
+    .series-showcase-title { font-size: 1.05rem; font-weight: 600; color: var(--text-main); }
+    .series-showcase-sub { font-size: .88rem; color: var(--text-sub); margin-top: .3rem; }
+    .series-tabs {
+      display: flex; gap: .5rem; padding: .7rem clamp(1.5rem, 8vw, 8rem);
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .series-tab {
+      padding: .38rem 1.1rem; border-radius: 2rem;
+      border: 1px solid var(--border);
+      background: transparent; color: var(--text-sub);
+      font-size: .88rem; font-family: inherit; cursor: pointer; transition: all .2s;
+    }
+    .series-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .series-tab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+    .series-panel { display: none; }
+    .series-panel.active { display: block; }
+
+    /* #5/#8: 5レイアウトグリッド + 日本語名 + lightbox */
+    .layout-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem;
+      padding: 0.8rem clamp(1.5rem, 8vw, 8rem) 0.6rem;
+    }
+    .layout-cell { position: relative; }
+    .layout-thumb-link {
+      display: block; border-radius: .5rem; overflow: hidden;
+      border: 1px solid var(--border); cursor: zoom-in;
+      transition: border-color .2s, transform .2s; margin: 0;
+    }
+    .layout-thumb-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .layout-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .layout-label {
+      text-align: center; margin-top: .45rem; padding: 0 .15rem;
+    }
+    .layout-name-en { font-size: .78rem; font-weight: 700; color: var(--accent); display: block; }
+    .layout-name-jp { font-size: .74rem; color: var(--text-sub); display: block; }
+    .layout-desc {
+      font-size: .66rem; color: var(--text-sub); text-align: center;
+      padding: .2rem .3rem 0; line-height: 1.5; opacity: .8;
+    }
+    /* #5: ツールチップ（hover説明） */
+    .layout-tooltip {
+      position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+      background: var(--bg-deep); border: 1px solid var(--accent);
+      color: var(--text-main); font-size: .75rem; padding: .5rem .8rem;
+      border-radius: .5rem; white-space: nowrap; z-index: 10;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+      box-shadow: 0 4px 16px rgba(59,158,255,.2);
+    }
+    .layout-cell:hover .layout-tooltip { opacity: 1; }
+    .series-label-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .6rem clamp(1.5rem, 8vw, 8rem); font-size: .78rem; color: var(--text-sub);
+      border-top: 1px solid var(--border);
+    }
+    .series-label-row span { color: var(--accent); font-weight: 600; }
+
+    /* ── AI × EXPERTISE ── */
+    #ai-expertise { background: var(--bg-deep); }
+    .ai-compare-intro {
+      font-size: 1rem; color: var(--text-sub); margin-bottom: 2.5rem;
+      max-width: 680px; line-height: 1.8;
+    }
+    .ai-compare-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; }
+    .ai-case {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: .85rem; overflow: hidden;
+      transition: border-color .2s;
+    }
+    .ai-case:hover { border-color: var(--accent); }
+    .ai-case-header {
+      padding: .9rem 1.2rem; border-bottom: 1px solid var(--border);
+      background: rgba(59,158,255,.05);
+    }
+    .ai-case-num { font-size: .68rem; color: var(--accent); font-weight: 700; letter-spacing: .1em; }
+    .ai-case-title { font-size: .95rem; font-weight: 600; margin-top: .2rem; }
+    .ai-pair { display: grid; grid-template-columns: 1fr 1fr; }
+    .ai-side {
+      padding: .9rem 1rem; font-size: .95rem; line-height: 1.65;
+    }
+    .ai-side.general { border-right: 1px solid var(--border); }
+    .ai-side-label {
+      font-size: .68rem; font-weight: 700; letter-spacing: .1em; margin-bottom: .5rem;
+      display: block;
+    }
+    .ai-side.general .ai-side-label { color: #ff8c8c; }
+    .ai-side.expert .ai-side-label { color: var(--accent2); }
+    .ai-prompt {
+      background: rgba(0,0,0,.3); border-radius: .3rem; padding: .45rem .6rem;
+      font-size: .88rem; color: #b4c8e8; margin-bottom: .4rem;
+      font-family: inherit; border-left: 2px solid var(--border);
+    }
+    .ai-side.expert .ai-prompt { border-left-color: var(--accent); }
+    .ai-result { font-size: .9rem; color: var(--text-sub); }
+    .ai-result-en { font-size: .88rem; color: #a8c4e0; font-style: italic; line-height: 1.6; }
+    .ai-result-tag {
+      display: inline-block; font-size: .66rem; padding: .1rem .4rem;
+      border-radius: .25rem; margin-bottom: .3rem;
+    }
+    .ai-result-tag.bad { background: rgba(255,100,100,.12); color: #ff8c8c; }
+    .ai-result-tag.good { background: rgba(59,158,255,.12); color: var(--accent2); }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg-deep); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    #services .services-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .service-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: .75rem; padding: 1.6rem;
+      transition: border-color .25s, transform .25s; position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(59,158,255,.04) 0%, transparent 60%);
+      opacity: 0; transition: opacity .25s;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .service-icon {
+      width: 44px; height: 44px; border-radius: .6rem;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(59,158,255,.1); margin-bottom: 1rem; font-size: 1.3rem;
+    }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+    .service-card p { font-size: 1rem; color: var(--text-sub); line-height: 1.65; }
+    .service-new {
+      display: inline-block; margin-bottom: .5rem;
+      font-size: .7rem; font-weight: 700;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: .06em;
+    }
+    .service-card--image { padding-bottom: 1rem; }
+    .service-img-wrap {
+      margin-top: 1rem; border-radius: .6rem; overflow: hidden;
+      border: 1px solid var(--border); position: relative;
+    }
+    .service-img { width: 100%; display: block; transition: transform .4s ease; }
+    .service-card--image:hover .service-img { transform: scale(1.03); }
+    .service-img-caption {
+      display: block; text-align: center;
+      font-size: .75rem; color: var(--text-sub);
+      padding: .4rem .5rem; background: var(--bg-deep); letter-spacing: .04em;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg-mid); }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+    .skill-group { margin-bottom: 2rem; }
+    .skill-group h3 { font-size: .88rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; letter-spacing: .08em; }
+    .skill-list { display: flex; flex-direction: column; gap: .65rem; }
+    .skill-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .skill-name { font-size: 1rem; color: var(--text-main); min-width: 180px; }
+    .skill-bar-wrap { flex: 1; height: 6px; background: rgba(59,158,255,.12); border-radius: 3px; overflow: hidden; }
+    .skill-bar { height: 100%; border-radius: 3px; background: var(--grad); animation: growBar 1.4s ease forwards; transform-origin: left; }
+    @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .tool-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: .6rem; padding: 1rem 1.1rem; transition: border-color .2s;
+    }
+    .tool-card:hover { border-color: var(--accent); }
+    .tool-cat { font-size: .72rem; color: var(--accent2); font-weight: 600; letter-spacing: .1em; margin-bottom: .35rem; }
+    .tool-list { font-size: 1rem; color: var(--text-sub); line-height: 1.55; }
+    .tool-list a { color: var(--accent); text-decoration: none; }
+    .tool-list a:hover { color: var(--accent2); text-decoration: underline; }
+
+    /* ── WHY TASHIDA (#1: 選ばれる２つの理由 詳細) ── */
+    #merit { background: var(--bg-deep); }
+    .merit-reasons { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+    .merit-reason-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1.8rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .merit-reason-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .merit-reason-num {
+      font-family: 'Inter', sans-serif; font-size: 3rem; font-weight: 700; line-height: 1;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: .8rem;
+    }
+    .merit-reason-card h3 { font-size: 1.15rem; margin-bottom: 1rem; }
+    .merit-sub-list { display: flex; flex-direction: column; gap: .85rem; }
+    .merit-sub-item {
+      display: flex; gap: .8rem; align-items: flex-start;
+      padding: .8rem 1rem;
+      background: rgba(59,158,255,.04); border: 1px solid var(--border);
+      border-radius: .6rem;
+    }
+    .merit-sub-icon {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(59,158,255,.12); display: flex; align-items: center;
+      justify-content: center; color: var(--accent2); font-weight: 700; font-size: .8rem;
+    }
+    .merit-sub-item p { font-size: 1rem; color: var(--text-sub); line-height: 1.6; }
+    .merit-sub-item a { color: var(--accent); text-decoration: none; }
+    .merit-sub-item a:hover { color: var(--accent2); }
+
+    /* ── PHILOSOPHY ── */
+    #philosophy { background: var(--bg-mid); text-align: center; }
+    .philosophy-inner { max-width: 700px; margin: 0 auto; }
+    blockquote {
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+      color: var(--text-sub); line-height: 1.95;
+      border-left: 3px solid var(--accent); padding-left: 1.5rem;
+      text-align: left; margin: 2rem 0;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg-card); text-align: center; }
+    .contact-inner { max-width: 560px; margin: 0 auto; }
+    .contact-inner > p { color: var(--text-sub); margin-bottom: 2rem; line-height: 1.8; font-size: 1rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2rem; }
+    .contact-form { width: 100%; display: flex; flex-direction: column; gap: 1.1rem; text-align: left; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label { font-size: .9rem; color: var(--text-main); font-weight: 500; }
+    .form-label-opt { color: var(--text-sub); font-weight: 400; font-size: .78rem; margin-left: .35rem; }
+    .form-label-req { color: var(--accent2); margin-left: .2rem; }
+    .form-group input, .form-group textarea {
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: .5rem; padding: .8rem 1rem;
+      color: var(--text-main); font-size: .95rem; font-family: inherit;
+      transition: border-color .2s, box-shadow .2s; outline: none; resize: vertical; width: 100%;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,158,255,.12);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-sub); opacity: .6; }
+    .form-submit { width: 100%; justify-content: center; font-size: 1rem; padding: .88rem; cursor: pointer; border: none; }
+    .form-notice { font-size: .82rem; color: var(--text-sub); text-align: center; margin-top: .25rem; line-height: 1.6; }
+    .form-success {
+      display: none; text-align: center; padding: 1.5rem;
+      background: rgba(0,212,255,.06); border: 1px solid rgba(0,212,255,.2);
+      border-radius: .75rem; color: var(--accent2); font-size: .95rem; line-height: 1.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+      padding: 2rem clamp(1.5rem, 8vw, 8rem);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.1rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    footer p { font-size: .82rem; color: var(--text-sub); }
+
+    /* ── Fade-in ── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .reasons-grid, .merit-reasons { grid-template-columns: 1fr; }
+      .layout-grid { grid-template-columns: repeat(3, 1fr); gap: .5rem 0; }
+      .layout-grid .layout-cell:nth-child(n+4) { display: none; }
+    }
+    @media (max-width: 768px) {
+      .about-grid, .skills-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-highlights { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hero-cta { flex-direction: column; }
+      .hero-flex { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; }
+      footer { flex-direction: column; text-align: center; }
+      .ai-pair { grid-template-columns: 1fr; }
+      .ai-side.general { border-right: none; border-bottom: 1px solid var(--border); }
+      .compare-row { grid-template-columns: 1fr; }
+      .compare-col.before { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 480px) {
+      .about-highlights { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .layout-grid { grid-template-columns: 1fr 1fr; }
+      .layout-grid .layout-cell:nth-child(n+4) { display: block; }
+    }
+  
+    /* ── AI でできること（新設） ── */
+    #ai-do { background: var(--bg-mid); }
+    .ai-do-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    @media (max-width: 600px) { .ai-do-grid { grid-template-columns: 1fr; } }
+
+    /* ── WORKS / 制作実績（新設） ── */
+    #works { background: var(--bg-deep); }
+    .works-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    @media (max-width: 700px) { .works-grid { grid-template-columns: 1fr; } }
+    .work-img { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .before-after { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; }
+    .before-after > div { flex: 1; position: relative; overflow: hidden; }
+    .before-after > div:first-child { border-right: 1px solid var(--border); }
+    .before-after img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ba-label {
+      position: absolute; bottom: 8px; left: 8px; z-index: 2;
+      background: rgba(6,13,26,.75); color: var(--text-main);
+      font-size: .68rem; padding: .15rem .55rem; border-radius: .3rem; letter-spacing: .06em;
+    }
+
+    /* ── PROFESSIONAL BACKGROUND（新設） ── */
+    #background { background: var(--bg-mid); }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="flake" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><g id="arm"><path d="M0 0V-45M0-20l-11-10M0-20l11-10M0-33l-9-8M0-33l9-8M0-10l-6-5M0-10l6-5"/></g><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></symbol>
-<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12C8 11 11 8 12 0Z"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12h19M14 5l7 7-7 7"/></symbol>
-</svg>
 
-<header>
-<a class="logo" href="#top"><small>Restaurant</small>Le Château</a>
-<nav aria-label="メイン"><a href="#concept">Concept</a><a href="#menu">Menu</a><a href="#plan">Plan</a><a href="#ambiance">Ambiance</a><a href="#access">Access</a></nav>
-<a class="btn" href="#access">ご予約はこちら</a>
-</header>
+<!-- ────────────────── NAV ────────────────── -->
+<nav>
+  <span class="nav-logo">tashida</span>
+  <ul class="nav-links">
+    <li><a href="#hero">ホーム</a></li>
+    <li><a href="#ai-do">できること</a></li>
+    <li><a href="#works">制作実績</a></li>
+    <li><a href="#skills">スキル</a></li>
+    <li><a href="#ai-expertise">AI×専門性</a></li>
+    <li><a href="#background">実績・経歴</a></li>
+    <li><a href="#about">プロフィール</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+  <div class="lang-switch">
+    <a href="index.html" class="active">🇯🇵 日本語</a>
+    <a href="en/index.html">🇺🇸 English</a>
+  </div>
+</nav>
 
-<main id="top">
-<section class="hero">
-<div class="frame">
-<svg class="bow" viewBox="0 0 170 62" aria-hidden="true"><g fill="#e0b663" stroke="#6b3d0c" stroke-width="1.2"><path d="M80 26C62 44 40 38 8 56c10-20 34-20 70-36ZM90 26c18 18 40 12 72 30-10-20-34-20-70-36Z"/><path d="M84 22C64-6 40 0 42 16c2 18 24 18 42 8ZM86 22c20-28 44-22 42-6-2 18-24 18-42 8Z" fill="#f3d48d"/><path d="M80 20C68 8 54 8 54 16c0 8 14 8 26 6ZM90 20c12-12 26-12 26-4 0 8-14 8-26 6Z" fill="#a8742a"/><rect x="77" y="14" width="16" height="16" rx="5" fill="#f8e3ae"/></g></svg>
-<figure class="shot"><img src="img/table.jpg" alt="キャンドルの灯るテーブルに置かれた、トリュフを添えた黒毛和牛フィレ肉の一皿"></figure>
-<div class="say">
-<p class="when">Christmas Dinner 2026<br>12.23 Wed – 12.25 Fri</p>
-<h1><span class="nw">聖なる夜を彩る、</span><br><span class="nw">至高のクリスマスコース</span></h1>
-<p><span class="nw">大切な人と過ごす、</span><span class="nw">五感で味わう記憶の晩餐。</span><br><span class="nw">一年に一度の特別な夜を、</span><span class="nw">上質なフレンチとともに。</span></p>
-<a class="btn" href="#access">日時を選んで予約する<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<p class="note">3日間限定・完全予約制／WEB予約は24時間受付</p>
-</div>
-<div class="tree"><canvas role="img" aria-label="金と赤のオーナメントと電飾が輝くクリスマスツリー"></canvas></div>
-</div>
-<p class="tel">お電話でのご予約 <a href="tel:0312345678">03-1234-5678</a> <span class="nw">（11:00–21:00）</span></p>
+<!-- ────────────────── HERO ────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-badge">
+      <span></span>フリーランス16年 ｜ AI活用クリエイター &amp; 技術コンサルタント
+    </div>
+    <h1><span class="name">tashida</span></h1>
+    <p class="hero-sub">
+      <span>AIを活用して、画像・Web/LP・プレゼンテーション・業務コンテンツを制作します。</span>
+      <span>長年の技術・品質管理・翻訳実務経験と組み合わせ、「実際に使える成果物」をつくります。</span>
+    </p>
+    <div class="hero-tags">
+      <span class="tag">AI画像制作</span>
+      <span class="tag">Web・LP制作</span>
+      <span class="tag">PowerPoint</span>
+      <span class="tag">AIコンテンツ制作</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#works" class="btn btn-primary">制作実績を見る</a>
+      <a href="#contact" class="btn btn-outline">お問い合わせ</a>
+    </div>
+  </div>
 </section>
 
-<section class="band" id="concept">
-<svg class="flakes" style="right:2%;top:7%;color:#c89a45" viewBox="0 0 100 100" aria-hidden="true"><use href="#flake"/></svg>
-<div class="in con">
-<figure><img src="img/room.jpg" alt="暖炉とシャンデリア、クリスマスツリーのあるダイニング"></figure>
-<div><p class="en">Concept</p><h2>伝統と革新が織りなす、聖夜の晩餐</h2>
-<p>暖かな灯りと生演奏の音色に包まれる、非日常の空間。シェフ厳選の最高級食材を散りばめた、クリスマスだけの特別なフルコースをお届けします。</p>
-<p>大切な方との語らいが、温かな感動に満たされるひとときを。</p>
-<ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>全席キャンドルテーブル</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>生演奏の特別演出</li></ul></div>
-</div></section>
+<!-- ────────────────── AI でできること ────────────────── -->
+<section id="ai-do">
+  <div class="fade-in">
+    <p class="section-label">What I Can Do</p>
+    <h2>AIを活用してできること</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="ai-do-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">🖼️</div>
+      <h3>AI画像制作・編集</h3>
+      <p>商品画像、Web/SNS画像、プレゼンテーション用素材、既存画像の修正など。</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🌐</div>
+      <h3>Webサイト・LP制作</h3>
+      <p>商品・サービス紹介LP、ポートフォリオ、Webページ制作。GitHub / Netlifyによる公開にも対応。</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📊</div>
+      <h3>PowerPoint・プレゼンテーション制作</h3>
+      <p>プレゼンテーション、研修資料、テンプレート、スライドマスター制作。</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">✍️</div>
+      <h3>AIコンテンツ制作</h3>
+      <p>記事、マニュアル、説明資料、技術資料、リサーチ・要約など。</p>
+    </div>
+  </div>
+</section>
 
-<section class="band dark" id="menu">
-<svg class="flakes" style="left:3%;top:5%" viewBox="0 0 100 100" aria-hidden="true"><use href="#flake"/></svg><svg class="flakes" style="right:3%;bottom:6%" viewBox="0 0 100 100" aria-hidden="true"><use href="#flake"/></svg>
-<div class="in"><div class="head"><p class="en">Christmas limited menu</p><h2>クリスマス限定コース</h2></div>
-<div class="courses">
-<article class="course"><figure><img src="img/beef.jpg" alt="黒毛和牛フィレ肉とフォアグラのロッシーニ"></figure><div><h3>Menu de Noël</h3><p>聖夜の特別コース</p><p class="price">¥22,000<small>税・サ込／全8品</small></p>
-<ul><li>アミューズ・ブーシュ</li><li>オマール海老のポワレ</li><li>特選黒毛和牛フィレ肉とフォアグラのロッシーニ</li><li>聖夜のデザート</li></ul><a class="btn" href="#access" data-c="noel">このコースを予約する</a></div></article>
-<article class="course"><figure><img src="img/lobster.jpg" alt="オマール海老と黒トリュフをのせた黒毛和牛"></figure><div><h3>Menu Prestige</h3><p>プレミアム・ノエルコース</p><p class="price">¥28,000<small>税・サ込／全9品</small></p>
-<ul><li>乾杯グラスシャンパーニュ付き</li><li>窓際席確約</li><li>特選黒毛和牛とフォアグラ</li><li>オマール海老＆キャビアの逸品</li></ul><a class="btn" href="#access" data-c="prestige">このコースを予約する</a></div></article>
-</div>
-<details><summary>アレルギー・苦手な食材について</summary><p>食物アレルギーや苦手な食材がある場合は、ご予約の際にお知らせください。内容により、お電話で確認させていただくことがあります。</p></details>
-</div></section>
+<!-- ────────────────── WORKS / 制作実績 ────────────────── -->
+<section id="works">
+  <div class="fade-in">
+    <p class="section-label">Works</p>
+    <h2>制作実績</h2>
+    <div class="section-divider"></div>
+  </div>
+  <p class="ai-compare-intro fade-in">実際に手がけた制作物の一部をご紹介します。</p>
 
-<section class="band" id="plan"><div class="in"><div class="head"><p class="en">Special plans</p><h2><span class="nw">クリスマス限定</span><span class="nw">プランと特典</span></h2></div>
-<div class="plans">
-<article class="plan"><figure><img src="img/window.jpg" alt="夜景を望む窓際のペアシート" loading="lazy"></figure><h3>窓際ペアシート確約プラン</h3><p>街の灯りを眺める窓際の席を、おふたりのためにご用意します。</p></article>
-<article class="plan"><figure><img src="img/live.jpg" alt="バイオリンとハープの生演奏" loading="lazy"></figure><h3>生演奏クリスマスライブ</h3><p>バイオリンとハープの音色を、お食事とともに。</p></article>
-<article class="plan"><figure><img src="img/champagne.jpg" alt="シャンパーニュのボトルと2脚のグラス" loading="lazy"></figure><h3>早期予約特典</h3><p>11月30日までのご予約が対象です。</p></article>
-</div></div></section>
+  <div class="works-grid">
 
-<section class="band dark" id="ambiance"><div class="in"><div class="head"><p class="en">Ambiance</p><h2>温もりと華やぎに満ちた空間</h2></div>
-<div class="mos"><figure><img src="img/candles.jpg" alt="もみの枝に囲まれたキャンドル" loading="lazy"></figure><figure><img src="img/seat.jpg" alt="白いクロスのテーブル席" loading="lazy"></figure><figure><img src="img/night.jpg" alt="夜景の見える窓際席" loading="lazy"></figure><figure><img src="img/couple.jpg" alt="グラスを合わせるふたり" loading="lazy"></figure></div>
-</div></section>
+    <div class="project-card fade-in">
+      <div class="project-visual">
+        <img class="work-img" src="images/styles_comparison.png" alt="PowerPointテンプレート 3スタイル比較" />
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="ptag">PowerPoint</span>
+          <span class="ptag">AI画像生成</span>
+          <span class="ptag">スライドマスター</span>
+        </div>
+        <h3>AI画像背景 × PowerPointテンプレート制作</h3>
+        <p>AI画像生成で制作した背景をスライドマスターに組み込んだ、AI講義・企業研修向けテンプレート。3テーマ×5レイアウト、全15スライド。</p>
+        <a href="https://tashida.gumroad.com/l/zrvyyn" class="btn btn-outline" target="_blank" rel="noopener" style="margin-top:1rem; display:inline-block; padding:.5rem 1.2rem; font-size:.85rem;">Gumroadで見る</a>
+      </div>
+    </div>
 
-<section class="band dark" id="access"><div class="in"><div class="head"><p class="en">Reservation &amp; access</p><h2>ご予約・アクセス</h2></div>
-<div class="res">
-<form id="book">
-<fieldset><legend>ご来店日</legend><div class="opts">
-<label><input type="radio" name="day" id="d23" value="23"><span><b>12/23</b><i>水</i><i>ランチ</i></span></label>
-<label><input type="radio" name="day" id="d24" value="24" checked><span><b>12/24</b><i>木</i><i>ディナー</i></span></label>
-<label><input type="radio" name="day" id="d25" value="25"><span><b>12/25</b><i>金</i><i>ディナー</i></span></label></div></fieldset>
-<fieldset><legend>開始時刻</legend><div class="opts" id="times">
-<label><input type="radio" name="time" id="t1130" value="11:30"><span><b>11:30</b></span></label>
-<label><input type="radio" name="time" id="t1730" value="17:30" checked><span><b>17:30</b></span></label>
-<label><input type="radio" name="time" id="t2030" value="20:30"><span><b>20:30</b></span></label></div></fieldset>
-<div class="two"><div><label class="t" for="course">コース</label><select id="course"><option value="noel">Menu de Noël　¥22,000</option><option value="prestige">Menu Prestige　¥28,000</option></select></div>
-<div><label class="t" for="guests">人数</label><select id="guests"><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option><option value="4">4名</option><option value="5">5名</option><option value="6">6名</option></select></div></div>
-<p class="sum"><span>合計（税・サ込）</span><b id="total">¥44,000</b></p>
-<button class="btn">この内容で予約へ進む<svg aria-hidden="true"><use href="#arrow"/></svg></button>
-<div id="done" role="status"></div>
-</form>
-<div class="tree"><canvas aria-hidden="true"></canvas></div>
-</div>
-<div class="info"><dl><dt>お電話でのご予約（11:00–21:00）</dt><dd><a href="tel:0312345678">03-1234-5678</a></dd><dt>所在地</dt><dd>東京都港区麻布台1-2-3</dd></dl>
-<svg class="way" viewBox="0 0 520 170" role="img" aria-label="六本木駅から徒歩5分、麻布十番駅から徒歩7分"><g fill="none" stroke="#e0b663" stroke-width="3"><path d="M70 60H232M288 60H450" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="52" cy="60" r="13"/><circle cx="468" cy="60" r="13"/></g><path fill="#f6dfa9" d="M260 92c-20-24-28-34-28-48a28 28 0 0 1 56 0c0 14-8 24-28 48Z"/><circle cx="260" cy="44" r="10" fill="#560b18"/><g fill="#fbf7ee" text-anchor="middle" font-size="19" font-family="Shippori Mincho,serif"><text x="56" y="106">六本木駅</text><text x="462" y="106">麻布十番駅</text><text x="260" y="124" fill="#f6dfa9" font-size="21" font-family="Marcellus,serif">Le Château</text><text x="148" y="42">徒歩5分</text><text x="372" y="42">徒歩7分</text></g></svg></div>
-</div></section>
-</main>
+    <div class="project-card fade-in">
+      <div class="project-visual">
+        <img class="work-img" src="images/work_lp.png" alt="PowerPointテンプレート販売用ランディングページ" />
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="ptag">Web制作</span>
+          <span class="ptag">Claude Code</span>
+          <span class="ptag">GitHub / Netlify</span>
+        </div>
+        <h3>PowerPointテンプレート販売用 LP制作</h3>
+        <p>Gumroad販売ページへ誘導するランディングページを設計・制作。Claude Codeを活用してHTML/CSSで実装し、GitHub / Netlifyで公開。</p>
+        <a href="templates-lp.html" class="btn btn-outline" target="_blank" rel="noopener" style="margin-top:1rem; display:inline-block; padding:.5rem 1.2rem; font-size:.85rem;">実際のLPを見る</a>
+      </div>
+    </div>
 
-<footer><a class="logo" href="#top"><small>Restaurant</small>Le Château</a>
-<nav aria-label="フッター"><a href="#concept">Concept</a><a href="#menu">Menu</a><a href="#plan">Plan</a><a href="#ambiance">Ambiance</a><a href="#access">Access</a></nav>
-<p>東京都港区麻布台1-2-3　<span class="nw">03-1234-5678</span></p><p>店名・住所・電話番号・価格はデザイン確認用のサンプルです。</p><p>© 2026 Restaurant Le Château</p></footer>
-<div class="bar"><a href="tel:0312345678">電話する</a><a href="#access">日時を選んで予約</a></div>
+    <div class="project-card fade-in">
+      <div class="project-visual">
+        <div class="before-after">
+          <div><img src="images/ai_image_before.png" alt="AI生成テンプレート（編集前）" /><span class="ba-label">BEFORE</span></div>
+          <div><img src="images/ai_image_after.png" alt="AI生成テンプレート（編集後）" /><span class="ba-label">AFTER</span></div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="ptag">AI画像生成</span>
+          <span class="ptag">画像編集</span>
+          <span class="ptag">ChatGPT・Gemini</span>
+        </div>
+        <h3 style="font-size:1.02rem; white-space:nowrap;">AI画像生成・編集（Before / After）</h3>
+        <p>AI生成した背景・装飾に、実際のイベント情報を組み込んで仕上げた例。空のテンプレートから、そのまま使える告知物へ。</p>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-visual">
+        <img class="work-img" src="images/work_portfolio_site.png" alt="このポートフォリオサイト" />
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="ptag">Claude Code</span>
+          <span class="ptag">HTML・CSS</span>
+          <span class="ptag">GitHub / Netlify</span>
+        </div>
+        <h3>このポートフォリオサイト</h3>
+        <p>AIを活用して設計・制作したポートフォリオサイトです。企画・構成・デザイン・実装・公開までを一貫して手がけました。</p>
+        <a href="https://github.com/ureds911-ops/ureds911-ops.github.io" class="btn btn-outline" target="_blank" rel="noopener" style="margin-top:1rem; display:inline-block; padding:.5rem 1.2rem; font-size:.85rem;">GitHubでコードを見る</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ────────────────── SKILLS & TOOLS ────────────────── -->
+<section id="skills">
+  <div class="fade-in">
+    <p class="section-label">Skills &amp; Tools</p>
+    <h2>できること と 使用ツール</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="fade-in trans-table-wrap">
+    <table class="trans-table">
+      <thead>
+        <tr><th>制作分野</th><th>できること</th><th>使用ツール例</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AI画像</td><td>生成・編集・素材制作</td><td>ChatGPT / Gemini</td></tr>
+        <tr><td>Web・LP</td><td>LP、Webページ制作</td><td>Claude Code / VS Code</td></tr>
+        <tr><td>Web公開</td><td>コード管理・デプロイ</td><td>GitHub / Netlify</td></tr>
+        <tr><td>プレゼン</td><td>スライド・テンプレート</td><td>PowerPoint / AI</td></tr>
+        <tr><td>コンテンツ</td><td>文書・資料・リサーチ</td><td>ChatGPT / Claude / Gemini</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ────────────────── AI × PROFESSIONAL EXPERTISE ────────────────── -->
+<section id="ai-expertise">
+  <div class="fade-in">
+    <p class="section-label">AI × Professional Expertise</p>
+    <h2>実務経験が、AI制作の質を左右する</h2>
+    <div class="section-divider"></div>
+  </div>
+  <p class="ai-compare-intro fade-in">
+    現在もクライアント様の業務サポートの中で、AIを活用したホームページ見直しや研修資料作成、ISO9001 内部監査対応などを継続しています。
+    誰でもAIを使える時代だからこそ、専門知識をAIに与えられるかどうかで成果物の質は大きく変わります。
+  </p>
+
+  <div class="project-card fade-in" style="margin-bottom:2rem;">
+    <div class="project-visual theme-corp" style="height:auto; padding: 1.4rem;">
+      <div style="width:100%;">
+        <div style="font-size:.72rem; color:var(--accent); font-weight:700; letter-spacing:.12em; margin-bottom:.6rem;">AI × 専門知識の差</div>
+        <div style="font-size:.9rem; font-weight:600; color:var(--text-main); margin-bottom:.8rem;">ISO9001 リスクアセスメント — プロンプト対比</div>
+        <div class="compare-box">
+          <div class="compare-row">
+            <div class="compare-col before">
+              <div class="compare-label before-lbl">一般AI利用者</div>
+              <code>ISO9001のリスクアセスメントを作ってください</code>
+              <p>→ 人材不足→教育、情報漏洩→パスワード管理（抽象的）</p>
+            </div>
+            <div class="compare-col after">
+              <div class="compare-label after-lbl">専門知識 × AI</div>
+              <code>ISO9001:2015 6.1に基づき、海外水力発電設備据付工事会社を対象。顧客は欧州企業、外国人技術者を海外現場へ派遣。外部・内部課題、KPIを含む表形式で。</code>
+              <p>→ 課題/リスク/機会/KPI を含む実務レベルの詳細表</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-tags">
+        <span class="ptag">AI業務支援</span>
+        <span class="ptag">水力発電</span>
+        <span class="ptag">ISO9001</span>
+      </div>
+      <h3>AIを活用できるベテラン技術コンサルタント</h3>
+      <p>35年以上の実務経験（水力発電分野の技術翻訳・現場通訳、ISO9001、海外プロジェクト）を持つ人間がAIを活用することで、一般的なAI利用者とは質的に異なる成果物を生み出します。</p>
+      <div class="project-features">
+        <div class="feature-row">AI講座の「役割を与える」「箇条書き指示」レベルをはるかに超えた専門分野特化プロンプト</div>
+        <div class="feature-row">ISO9001 内部監査支援・リスクアセスメント・海外顧客向け英文メール作成</div>
+        <div class="feature-row">水力発電据付工事関連文書の技術翻訳・レビュー対応</div>
+        <div class="feature-row">「AIを使える人」ではなく「AIで専門知識を成果物に変換できる人」</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-compare-grid">
+
+    <!-- 技術文書翻訳（水力発電） -->
+    <div class="ai-case fade-in">
+      <div class="ai-case-header">
+        <div class="ai-case-num">CASE</div>
+        <div class="ai-case-title">技術文書翻訳（水力発電・最も差別化しやすい）</div>
+      </div>
+      <div class="ai-pair">
+        <div class="ai-side general">
+          <span class="ai-side-label">一般AI出力</span>
+          <div class="ai-prompt">キャビテーションについて英語で書いて</div>
+          <div class="ai-result">
+            <span class="ai-result-tag bad">表面的</span><br>
+            Cavitation occurred. Countermeasures are needed.
+          </div>
+        </div>
+        <div class="ai-side expert">
+          <span class="ai-side-label">専門知識 × AI</span>
+          <div class="ai-prompt">次の技術メモを、キャビテーション余裕とドラフトチューブ圧力脈動対策の観点を踏まえて正確な英文技術報告書に翻訳する。（原文：最低下流水位でのキャビテーション余裕は約4m、対策として中央通気を推奨）</div>
+          <div class="ai-result-en">
+            <span class="ai-result-tag good">水力発電分野 専門翻訳レベル</span><br>
+            The calculated cavitation margin at minimum tailwater level is approximately 4 m above the admissible limit. Nevertheless, central air admission is recommended to suppress draft tube pressure pulsations and mitigate vortex rope development.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p style="margin-top:2rem; font-size:.9rem; color:var(--text-sub); max-width:720px;" class="fade-in">
+    上記の差は「プロンプト技術」ではなく<strong style="color:var(--accent2)">「業務知識の差」</strong>です。
+    35年以上の実務経験・水力発電分野の技術翻訳・ISO9001・海外プロジェクトの組み合わせが、
+    単なる「AIライター」との違いを生み出します。
+  </p>
+</section>
+
+<!-- ────────────────── PROFESSIONAL BACKGROUND ────────────────── -->
+<section id="background">
+  <div class="fade-in">
+    <p class="section-label">Professional Background</p>
+    <h2>実務経歴</h2>
+    <div class="section-divider"></div>
+  </div>
+  <p class="fade-in" style="color:var(--text-sub); max-width:680px; margin-bottom:2rem; line-height:1.8;">
+    35年以上にわたり、電気・通信分野の品質保証・技術サポート、および水力発電関連文書の技術翻訳・現場通訳に従事。フリーランスとしてのクライアントワーク受注は16年に及びます。
+  </p>
+  <div class="about-highlights fade-in">
+    <div class="highlight-card">
+      <div class="number">35年+</div>
+      <p>技術実務経験</p>
+    </div>
+    <div class="highlight-card">
+      <div class="number">ISO9001</div>
+      <p>QMSコンサル11年</p>
+    </div>
+    <div class="highlight-card">
+      <div class="number">110件</div>
+      <p>技術翻訳(2023-2026)</p>
+    </div>
+    <div class="highlight-card">
+      <div class="number">水力発電</div>
+      <p>技術翻訳・現場通訳</p>
+    </div>
+  </div>
+  <a href="files/translation-summary.pdf" class="trans-pdf-link fade-in" target="_blank" rel="noopener" style="margin-top:1.5rem;">
+    📄 詳しい翻訳実績を見る（PDF）
+  </a>
+</section>
+
+<!-- ────────────────── ABOUT ────────────────── -->
+<section id="about">
+  <div class="about-text fade-in" style="max-width:720px;">
+    <p class="section-label">About</p>
+    <h2>はじめまして。<br>tashida と申します。</h2>
+    <div class="section-divider"></div>
+    <p>35年以上の技術実務経験を持ち、現在はAIを活用した画像・Web/LP・PowerPoint・コンテンツ制作にも取り組んでいます。</p>
+    <p>水力発電関連の技術翻訳・現場通訳、ISO9001、海外プロジェクトなどの実務経験を背景に、AIだけに依存しない実務品質の成果物を目指しています。</p>
+  </div>
+</section>
+
+<!-- ────────────────── PHILOSOPHY ────────────────── -->
+<section id="philosophy">
+  <div class="philosophy-inner fade-in">
+    <p class="section-label">Philosophy</p>
+    <h2>仕事への想い</h2>
+    <div class="section-divider" style="margin: 0 auto 2rem;"></div>
+    <blockquote>
+      AIは目的ではなく、成果物をより良くするためのツールです。<br><br>
+      長年の実務経験とAIを組み合わせ、見た目だけでなく、実際の業務で使える成果物を制作します。
+    </blockquote>
+  </div>
+</section>
+
+<!-- ────────────────── CONTACT ────────────────── -->
+<section id="contact">
+  <div class="contact-inner fade-in">
+    <p class="section-label">Contact</p>
+    <h2>お気軽にご連絡ください</h2>
+    <div class="section-divider" style="margin: 0 auto 2rem;"></div>
+    <div class="fade-in" style="margin-bottom:2rem; display:flex; flex-direction:column; gap:.4rem; color:var(--text-sub); font-size:.95rem;">
+      <p style="color:var(--text-main); font-weight:600;">AIを活用した制作について、お気軽にご相談ください。</p>
+      <p>AI画像制作 / Web・LP制作 / PowerPoint / コンテンツ制作</p>
+      <p>技術翻訳・ISO9001関連業務についても対応しています。</p>
+    </div>
+    <p>ご相談ベースでも構いません。<br>平日・土日ともに柔軟に対応可能で、メッセージは原則 24 時間以内にご返信いたします。</p>
+    <form id="contact-form" class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitContactForm(event)" novalidate>
+      <input type="hidden" name="form-name" value="contact" />
+      <p style="display:none;"><label>他の入力欄は使用しないでください: <input name="bot-field" /></label></p>
+      <div class="form-group">
+        <label for="cf-name">お名前<span class="form-label-opt">（任意）</span></label>
+        <input type="text" id="cf-name" name="name" placeholder="例：山田 太郎" autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="cf-email">メールアドレス<span class="form-label-req">*</span></label>
+        <input type="email" id="cf-email" name="email" placeholder="example@email.com" autocomplete="email" required />
+      </div>
+      <div class="form-group">
+        <label for="cf-subject">件名</label>
+        <input type="text" id="cf-subject" name="subject" placeholder="例：技術翻訳についてのご相談" />
+      </div>
+      <div class="form-group">
+        <label for="cf-message">お問い合わせ内容<span class="form-label-req">*</span></label>
+        <textarea id="cf-message" name="message" rows="6" placeholder="ご依頼内容・ご相談内容をご記入ください" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary form-submit">📨 送信する</button>
+      <p class="form-notice">送信ボタンを押すと、このままメッセージが送信されます。</p>
+    </form>
+    <div id="form-success" class="form-success">
+      送信しました。お問い合わせありがとうございます。<br>
+      <span style="font-size:.85rem; color:var(--text-sub);">返信まで原則 24 時間以内にご連絡いたします。</span>
+    </div>
+    <div class="contact-links">
+      <a href="tashida_プロフィール_updated.pdf" class="btn btn-outline" target="_blank" rel="noopener">プロフィールを見る</a>
+      <a href="files/translation-summary.pdf" class="btn btn-outline" target="_blank" rel="noopener">翻訳実績サマリー</a>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── FOOTER ────────────────── -->
+<footer>
+  <div style="display:flex; flex-direction:column; gap:.5rem;">
+    <span class="footer-logo">tashida</span>
+    <p>AI画像制作 / Web・LP制作 / PowerPoint制作 / コンテンツ制作</p>
+    <p style="font-size:.78rem; color:#4a6080;">© 2025 tashida. All rights reserved.</p>
+  </div>
+  <ul style="list-style:none; display:flex; flex-wrap:wrap; gap:1.2rem; font-size:.85rem;">
+    <li><a href="#hero" style="color:var(--text-sub); text-decoration:none;">ホーム</a></li>
+    <li><a href="#works" style="color:var(--text-sub); text-decoration:none;">制作実績</a></li>
+    <li><a href="#skills" style="color:var(--text-sub); text-decoration:none;">スキル</a></li>
+    <li><a href="#contact" style="color:var(--text-sub); text-decoration:none;">お問い合わせ</a></li>
+  </ul>
+  <div style="display:flex; gap:1rem;">
+    <a href="https://tashida.gumroad.com/l/zrvyyn" target="_blank" rel="noopener" style="color:var(--text-sub); text-decoration:none; font-size:.85rem;">Gumroad</a>
+    <a href="https://github.com/ureds911-ops/ureds911-ops.github.io" target="_blank" rel="noopener" style="color:var(--text-sub); text-decoration:none; font-size:.85rem;">GitHub</a>
+    <a href="https://x.com/AshidaT0924" target="_blank" rel="noopener" style="color:var(--text-sub); text-decoration:none; font-size:.85rem;">X</a>
+  </div>
+</footer>
 
 <script>
-{
-// 予約システムのURLを入れると、選択内容を付けてそのページへ進みます
-const BOOKING_URL='';
-const $=i=>document.getElementById(i),pick=n=>document.querySelector(`input[name=${n}]:checked`);
-const C={noel:['Menu de Noël',22000],prestige:['Menu Prestige',28000]},yen=n=>'¥'+n.toLocaleString('ja-JP');
-const sync=()=>{
-  const lunch=pick('day').value==='23';
-  for(const t of document.querySelectorAll('input[name=time]')){const ok=(t.value==='11:30')===lunch;t.disabled=!ok;t.parentNode.hidden=!ok}
-  if(!pick('time')||pick('time').disabled)$(lunch?'t1130':'t1730').checked=true;
-  $('total').textContent=yen(C[$('course').value][1]*$('guests').value);$('done').textContent='';
-};
-$('book').addEventListener('change',sync);sync();
-for(const a of document.querySelectorAll('[data-c]'))a.addEventListener('click',()=>{$('course').value=a.dataset.c;$('course').dispatchEvent(new Event('input',{bubbles:true}));sync()});
-$('book').addEventListener('submit',e=>{
-  e.preventDefault();const v={date:'2026-12-'+pick('day').value,time:pick('time').value,course:$('course').value,guests:$('guests').value};
-  if(BOOKING_URL){location.href=BOOKING_URL+'?'+new URLSearchParams(v);return}
-  $('done').textContent=`12月${pick('day').value}日 ${v.time}／${C[v.course][0]}／${v.guests}名様。まだ予約は確定していません。予約システムの接続前のため、お電話（03-1234-5678）で承ります。`;
-});
+  // ── Contact form ──
+  function submitContactForm(e) {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.querySelector('#cf-email');
+    if (!email.value || !email.validity.valid) {
+      email.focus(); email.style.borderColor = '#ff4d6d';
+      setTimeout(() => email.style.borderColor = '', 1800); return;
+    }
+    const name    = form.querySelector('#cf-name').value.trim();
+    const subject = form.querySelector('#cf-subject').value.trim();
+    const message = form.querySelector('#cf-message').value.trim();
+    if (!message) {
+      const ta = form.querySelector('#cf-message');
+      ta.focus(); ta.style.borderColor = '#ff4d6d';
+      setTimeout(() => ta.style.borderColor = '', 1800); return;
+    }
+    const submitBtn = form.querySelector('.form-submit');
+    submitBtn.disabled = true;
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    })
+      .then((res) => { if (!res.ok) throw new Error('form submission failed'); })
+      .catch(() => {
+        // Fallback for hosts without Netlify Forms (e.g. GitHub Pages)
+        const to   = 't-ashida@syd.odn.ne.jp';
+        const subj = subject || 'ポートフォリオからのお問い合わせ';
+        const body = (name ? `お名前: ${name}\n` : '') +
+                     `メールアドレス: ${email.value}\n\n${message}`;
+        window.location.href =
+          `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        form.style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      });
+  }
 
-// ---- クリスマスツリー（描き起こし） ----
-const TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion:reduce)');
-let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const sprite=(s,f)=>{const c=document.createElement('canvas');c.width=c.height=s;f(c.getContext('2d'),s/2);return c};
-const glow=(a,b)=>sprite(64,(g,r)=>{const q=g.createRadialGradient(r,r,0,r,r,r);q.addColorStop(0,'#fff');q.addColorStop(.13,a);q.addColorStop(.3,b+'77');q.addColorStop(1,b+'00');g.fillStyle=q;g.fillRect(0,0,64,64)});
-const ball=(a,b,c)=>sprite(64,(g,r)=>{const q=g.createRadialGradient(r*.68,r*.6,1,r,r,r*.95);q.addColorStop(0,'#fff');q.addColorStop(.16,a);q.addColorStop(.6,b);q.addColorStop(1,c);g.fillStyle=q;g.beginPath();g.arc(r,r,r*.94,0,TAU);g.fill()});
-const GL=[glow('#fff0b8','#ffb63d'),glow('#fff0b8','#ffb63d'),glow('#ffe9c9','#ff8a4a')];
-const BL=[ball('#ff8d8d','#c01630','#4d0410'),ball('#fff1bd','#d9a13b','#6d410a'),ball('#ffb0a8','#a50f26','#3b030c'),ball('#ffffff','#e5d3b4','#8a6c46')];
-// h:0=頂点 1=裾。段々の枝ぶりをつくる半径
-const rad=h=>{const n=7,k=h*n,f=k-Math.floor(k);return (.05+.95*h)*(.74+.26*f)};
-const needles=Array.from({length:3000},()=>{const h=Math.pow(R(),.62);return{h,a:R()*TAU,r:rad(h)*(.35+.65*Math.sqrt(R())),l:.6+R()*.8,t:R()*.7-.35}});
-const balls=Array.from({length:52},(_,i)=>{const h=.13+.85*Math.sqrt((i+.5)/52);return{h,a:i*2.39996,r:rad(h)*.96,k:i%4,s:.8+R()*.5}});
-const lamps=Array.from({length:330},(_,i)=>{const h=.04+.95*Math.pow((i+.5)/330,.62);return{h,a:h*TAU*6.5+(R()-.5)*.22,r:rad(h)*1.01,k:i%3,p:R()*TAU,s:.7+R()*.8}});
-const SH=['#04170f','#07241a','#0c3425','#134631','#1d5a3d','#2f7650'];
+  // ── Fade-in on scroll ──
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-function paint(cv,t,on){
-  const g=cv.getContext('2d'),d=cv.width/cv.clientWidth,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
-  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
-  const T=Math.min(H*.76,W*1.2),B=T*.36,cx=W/2,top=(H-T*1.13)/2+T*.05,u=T/500,rot=t*.00022;
-  const at=(o,e)=>{const a=o.a+rot,z=Math.sin(a)*o.r;return[cx+Math.cos(a)*o.r*B*(e||1),top+o.h*T+z*B*.17,z]};
-  let q=g.createRadialGradient(cx,top+T*.55,0,cx,top+T*.55,Math.min(T*.62,W/2));q.addColorStop(0,'#f0a84a55');q.addColorStop(1,'#f0a84a00');g.fillStyle=q;g.fillRect(0,0,W,H);
-  g.fillStyle='#24030899';g.beginPath();g.ellipse(cx,top+T*1.085,B*1.12,B*.13,0,0,TAU);g.fill();
-  q=g.createLinearGradient(cx-14*u,0,cx+14*u,0);q.addColorStop(0,'#6b4022');q.addColorStop(1,'#2a1408');g.fillStyle=q;g.fillRect(cx-13*u,top+T*.95,26*u,T*.13);
-  // 枝葉：奥から手前へ6段階
-  const P=SH.map(()=>new Path2D());
-  for(const n of needles){const[x,y,z]=at(n),e=Math.cos(n.a+rot),f=z/(n.r||1),i=Math.max(0,Math.min(5,Math.floor((f*.5+.5)*4.2+(n.r/rad(n.h)-.5)*2.2-e*.7))),L=17*u*n.l*(.55+n.h*.7);
-    P[i].moveTo(x,y);P[i].lineTo(x+(e+n.t)*L,y+(.55+f*.28)*L)}
-  g.lineCap='round';P.forEach((p,i)=>{g.strokeStyle=SH[i];g.lineWidth=(5.4-i*.55)*u;g.stroke(p)});
-  for(const b of balls){const[x,y,z]=at(b);if(z<-.04)continue;const s=(9+9*b.h)*u*b.s*2;g.drawImage(BL[b.k],x-s/2,y-s*.3,s,s)}
-  for(const l of lamps){const[x,y,z]=at(l);if(z<-.1*l.r||1-l.h>on)continue;const w=.66+.34*Math.sin(t*.0021+l.p),s=(24+8*l.h)*u*l.s*(.7+.3*w);g.globalAlpha=w;g.drawImage(GL[l.k],x-s/2,y-s/2,s,s)}
-  g.globalAlpha=1;
-  // 贈りもの
-  for(const[x,w,h,a,b,c]of[[-.74,.4,.24,'#a3142a','#6d0a1a','#f0cd80'],[.36,.42,.2,'#d9b063','#a3762c','#7d0d1e'],[-.24,.3,.17,'#f4e8cf','#cbb68d','#a3142a'],[.05,.24,.28,'#17543d','#0b3526','#f0cd80']]){
-    const X=cx+x*B,Wd=w*B,Hh=h*B,Y=top+T*1.1-Hh;g.fillStyle=a;g.fillRect(X,Y,Wd,Hh);g.fillStyle=b;g.fillRect(X+Wd*.72,Y,Wd*.28,Hh);g.fillStyle=a;g.fillRect(X-2*u,Y-2*u,Wd+4*u,Hh*.2);g.fillStyle='#0002';g.fillRect(X,Y+Hh*.2-2*u,Wd,3*u);
-    g.fillStyle=c;g.fillRect(X+Wd*.43,Y-2*u,Wd*.14,Hh+2*u);g.beginPath();for(const s of[-1,1])g.ellipse(X+Wd/2+s*8*u,Y-7*u,10*u,5*u,s*-.5,0,TAU);g.fill()}
-  // 星
-  const sy=top-6*u,S=140*u*(.93+.07*Math.sin(t*.0015));g.drawImage(GL[0],cx-S/2,sy-S/2,S,S);
-  for(let i=0;i<10;i++){const p=(j)=>{const r=(j%2?10:25)*u,a=j*TAU/10-TAU/4;return[cx+Math.cos(a)*r,sy+Math.sin(a)*r]};g.fillStyle=i%2?'#e2a93f':'#fff0bd';g.beginPath();g.moveTo(cx,sy);g.lineTo(...p(i));g.lineTo(...p(i+1));g.fill()}
-}
-const trees=[...document.querySelectorAll('.tree canvas')].map(cv=>({cv,see:true,t0:0}));
-const size=o=>{const d=Math.min(devicePixelRatio||1,2);o.cv.width=Math.round(o.cv.clientWidth*d);o.cv.height=Math.round(o.cv.clientHeight*d);paint(o.cv,o.t||0,still.matches?1:o.on||.45)};
-const ro=new ResizeObserver(es=>{for(const e of es)size(trees.find(o=>o.cv===e.target))});
-const io=new IntersectionObserver(es=>{for(const e of es)trees.find(o=>o.cv===e.target).see=e.isIntersecting});
-for(const o of trees){ro.observe(o.cv);io.observe(o.cv)}
-let last=0;const loop=now=>{requestAnimationFrame(loop);if(still.matches||now-last<32)return;last=now;
-  for(const o of trees)if(o.see){o.t0||=now;o.t=now;o.on=.45+(now-o.t0)/2600;paint(o.cv,now,o.on)}};
-requestAnimationFrame(loop);
-}
+  // ── Nav active highlight ──
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (active) active.style.color = 'var(--accent2)';
+      }
+    });
+  }, { rootMargin: '-40% 0px -40% 0px' });
+  sections.forEach(s => io.observe(s));
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
+
 </html>

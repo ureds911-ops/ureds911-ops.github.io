@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Château クリスマスディナー</title>
+<meta name="claude:search" content="洋食レストランのクリスマス限定コースを紹介するランディングページ。ワインレッドと金と深緑の配色で、電飾が灯るクリスマスツリーが回る。コース、限定プラン、店内写真を見て、日時・コース・人数を選び予約内容を確認できる。Restaurant Christmas dinner landing page, LP.">
+<meta name="description" content="12月23日から25日の3日間だけのクリスマスコース。暖炉とキャンドル、生演奏とともに。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--wine:#560b18;--deep:#3b0610;--green:#12382b;--ivory:#fbf7ee;--ink:#2e1512;--gold:#e0b663;--pale:#f6dfa9;--bronze:#8a5a14;--red:#b3162b;
+--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--latin:Marcellus,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--wine);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.35;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:clamp(28px,3.6vw,46px)}h3{font-size:clamp(20px,2vw,25px)}
+a{color:inherit}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.en{font:400 19px/1.3 var(--latin);color:var(--bronze);margin-bottom:6px}
+.dark{color:var(--ivory)}.dark .en{color:var(--gold)}
+.band{position:relative;overflow:clip;padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{position:relative;max-width:1180px;margin:auto}
+.nw{display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:10px 32px;border:0;border-radius:99px;background:linear-gradient(#f8e3ae,#d5a549);color:#3b0610;font-family:inherit;font-weight:700;font-size:17px;line-height:1.4;text-decoration:none;cursor:pointer;box-shadow:0 0 0 1px #3b0610,0 0 0 3px var(--gold),0 14px 30px #0005;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn svg{width:20px;height:20px;flex:none}
+.flakes{position:absolute;color:var(--gold);width:clamp(40px,7vw,96px);opacity:.75;pointer-events:none}
+
+header{position:sticky;top:0;z-index:9;background:var(--deep);color:var(--ivory);border-bottom:1px solid #e0b66366;display:flex;align-items:center;gap:8px 28px;padding:10px max(4vw,16px)}
+.logo{font:400 25px/1 var(--latin);color:var(--gold);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo small{display:block;font-size:13px;margin-bottom:4px}
+nav{display:flex;gap:26px}nav a{font:400 16px var(--latin);text-decoration:none;padding:12px 0}nav a:hover{color:var(--gold)}
+header .btn{min-height:46px;padding:6px 22px;font-size:15px;box-shadow:none}
+
+.hero{background:radial-gradient(ellipse at 78% 55%,#8a1a2c 0,transparent 45%),linear-gradient(#560b18,#42070f);color:var(--ivory);padding:34px max(1.6vw,12px) 20px}
+.frame{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);height:clamp(560px,calc(100vh - 170px),760px);max-width:1640px;margin:auto}
+.frame::before,.frame::after{content:"";position:absolute;pointer-events:none;z-index:3;border:2px solid var(--gold);inset:0}
+.frame::after{inset:8px;border-width:1px}
+.bow{position:absolute;z-index:4;top:-29px;left:50%;width:170px;margin-left:-85px}
+.shot{margin:9px 0 9px 9px;-webkit-mask:linear-gradient(90deg,#000 68%,transparent);mask:linear-gradient(90deg,#000 68%,transparent)}
+.shot img{object-position:40% 70%}
+.say{align-self:center;text-align:center;z-index:2;margin-inline:-26px}
+.say h1{font-size:clamp(32px,3.65vw,58px);font-weight:700;color:var(--pale);margin:16px 0 18px;text-shadow:0 2px 14px #2a030a}
+.when{font:400 clamp(20px,1.9vw,28px)/1.3 var(--latin);color:var(--gold)}
+.say .btn{margin:26px 0 14px;font-size:19px;min-height:66px;padding-inline:38px}
+.note{font-size:15px}
+.tree{position:relative}.tree canvas{position:absolute;inset:0;width:100%;height:100%}
+.tel{text-align:center;padding-top:16px;font-size:16px}.tel a{color:var(--pale);font-weight:700}
+
+#concept{background:var(--ivory)}
+.con{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.con figure{margin-left:calc(-1*max(0px,min(5vw,50vw - 590px)));aspect-ratio:1.62;box-shadow:14px 14px 0 var(--green)}
+.con p+p{margin-top:16px}.con h2{margin-bottom:22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font:600 19px/1.5 var(--serif);color:var(--green)}
+.facts li{display:flex;gap:8px;align-items:center}.facts svg{width:20px;color:var(--bronze)}
+
+#menu{background:var(--wine)}
+.head{text-align:center;margin-bottom:clamp(30px,4vw,56px)}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.course{background:var(--ivory);color:var(--ink);display:flex;flex-direction:column;outline:1px solid var(--gold);outline-offset:6px}
+.course figure{aspect-ratio:1.92}.course>div{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;flex:1}
+.course h3{font:400 clamp(27px,3vw,37px)/1.2 var(--latin)}.course h3+p{font:600 17px var(--serif);color:var(--bronze)}
+.price{margin:14px 0;font:400 34px/1.2 var(--latin);color:var(--red)}.price small{font:500 15px "Zen Kaku Gothic New",sans-serif;color:var(--ink);margin-left:10px}
+.course li{padding:9px 0;border-top:1px solid #d9c9a4;font:600 17px/1.6 var(--serif)}
+.course .btn{margin-top:auto;width:100%;background:var(--red);color:#fff;border-radius:0;box-shadow:none}.course ul{margin-bottom:24px}
+details{max-width:780px;margin:44px auto 0;border-block:1px solid #e0b66399}
+summary{cursor:pointer;padding:16px 4px;font:600 18px var(--serif);color:var(--pale)}details p{padding:0 4px 20px}
+
+#plan{background:var(--ivory)}
+.plans{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,2.4vw,30px)}
+.plan{display:flex;flex-direction:column}.plan figure{flex:1;aspect-ratio:1.9}.plan:first-child{grid-row:span 2}.plan:first-child figure{aspect-ratio:auto;min-height:260px}
+.plan h3{margin-top:14px}.plan p{font-size:16px}
+.end{display:inline-block;margin-left:10px;padding:2px 10px;background:var(--ink);color:#fff;font:500 14px/1.6 "Zen Kaku Gothic New",sans-serif;vertical-align:middle}
+
+#ambiance{background:var(--green)}
+.mos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mos figure{aspect-ratio:.76}
+
+#access{background:radial-gradient(ellipse at 88% 50%,#8a1a2c 0,transparent 38%),var(--wine)}
+.res{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:stretch}
+form{background:var(--ivory);color:var(--ink);padding:clamp(20px,3.4vw,44px);outline:1px solid var(--gold);outline-offset:6px}
+fieldset{border:0;padding:0;margin:0 0 22px}legend,label.t{display:block;padding:0;margin-bottom:8px;font:600 18px var(--serif)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#times{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.opts label{position:relative;cursor:pointer}.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:grid;place-content:center;text-align:center;min-height:56px;padding:6px;border:1px solid #b79a5c;background:#fff;line-height:1.35;font-weight:500}
+.opts i{font-style:normal}.opts b{font:400 24px var(--latin)}.opts input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+select{width:100%;min-height:52px;padding:8px 12px;border:1px solid #b79a5c;border-radius:0;background:#fff;color:var(--ink);font-family:inherit;font-weight:500;font-size:16px}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin:20px 0;padding-top:16px;border-top:1px solid #d9c9a4}.sum b{font:400 32px/1.2 var(--latin);color:var(--red)}
+form .btn{width:100%;background:var(--red);color:#fff;border-radius:0;box-shadow:none;font-size:18px}
+#done{margin-top:16px;padding:16px 18px;background:#f0e6cd}#done:empty{display:none}
+.res .tree{min-height:420px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(44px,6vw,76px)}
+.info dt{font:600 17px var(--serif);color:var(--gold)}.info dd{margin-bottom:16px}.info dd a{font:400 32px/1.3 var(--latin);color:var(--pale);text-decoration:none}
+.way{width:100%;height:auto}
+
+footer{background:var(--deep);color:var(--ivory);text-align:center;padding:48px 20px 40px;border-top:2px solid var(--gold)}
+footer nav{justify-content:center;flex-wrap:wrap;gap:4px 26px;margin:18px 0}footer .logo{font-size:32px}footer p{font-size:14px;color:#e9d8c4}
+.bar{display:none}
+
+@media(max-width:940px){
+header{flex-wrap:wrap;padding-bottom:0}header nav{order:3;width:100%;justify-content:space-between;gap:8px}html{scroll-padding-top:120px}
+.frame{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:clamp(230px,44vw,380px) auto}
+.shot{grid-area:1/1;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);margin-right:0}
+.tree{grid-area:1/2}.say{grid-area:2/1/3/3;margin:0;padding:18px 18px 34px}.say h1{font-size:clamp(28px,6.6vw,50px);margin:10px 0 12px}
+.res .tree{grid-area:auto}.con,.res,.info{grid-template-columns:minmax(0,1fr)}.res .tree{min-height:380px;order:-1}.con figure{margin:0 14px 0 0}}
+@media(max-width:640px){
+body{padding-bottom:68px}.courses,.plans{grid-template-columns:minmax(0,1fr)}.plan:first-child figure{aspect-ratio:1.9;min-height:0}.mos{grid-template-columns:1fr 1fr}
+header .btn{display:none}nav a{font-size:15px;padding:8px 0}.say .btn{margin-top:18px;padding-inline:26px;font-size:17px}.two{grid-template-columns:minmax(0,1fr)}
+.flakes{opacity:.35}.bar{position:fixed;z-index:10;inset:auto 0 0;display:grid;grid-template-columns:1fr 1.7fr;border-top:1px solid var(--gold)}
+.bar a{display:grid;place-content:center;min-height:62px;text-decoration:none;font-weight:700;background:var(--deep);color:var(--pale)}.bar a+a{background:linear-gradient(#f8e3ae,#d5a549);color:#3b0610}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="flake" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><g id="arm"><path d="M0 0V-45M0-20l-11-10M0-20l11-10M0-33l-9-8M0-33l9-8M0-10l-6-5M0-10l6-5"/></g><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12C8 11 11 8 12 0Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12h19M14 5l7 7-7 7"/></symbol>
+</svg>
+
+<header>
+<a class="logo" href="#top"><small>Restaurant</small>Le Château</a>
+<nav aria-label="メイン"><a href="#concept">Concept</a><a href="#menu">Menu</a><a href="#plan">Plan</a><a href="#ambiance">Ambiance</a><a href="#access">Access</a></nav>
+<a class="btn" href="#access">ご予約はこちら</a>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="frame">
+<svg class="bow" viewBox="0 0 170 62" aria-hidden="true"><g fill="#e0b663" stroke="#6b3d0c" stroke-width="1.2"><path d="M80 26C62 44 40 38 8 56c10-20 34-20 70-36ZM90 26c18 18 40 12 72 30-10-20-34-20-70-36Z"/><path d="M84 22C64-6 40 0 42 16c2 18 24 18 42 8ZM86 22c20-28 44-22 42-6-2 18-24 18-42 8Z" fill="#f3d48d"/><path d="M80 20C68 8 54 8 54 16c0 8 14 8 26 6ZM90 20c12-12 26-12 26-4 0 8-14 8-26 6Z" fill="#a8742a"/><rect x="77" y="14" width="16" height="16" rx="5" fill="#f8e3ae"/></g></svg>
+<figure class="shot"><img src="img/table.jpg" alt="キャンドルの灯るテーブルに置かれた、トリュフを添えた黒毛和牛フィレ肉の一皿"></figure>
+<div class="say">
+<p class="when">Christmas Dinner 2026<br>12.23 Wed – 12.25 Fri</p>
+<h1><span class="nw">聖なる夜を彩る、</span><br><span class="nw">至高のクリスマスコース</span></h1>
+<p><span class="nw">大切な人と過ごす、</span><span class="nw">五感で味わう記憶の晩餐。</span><br><span class="nw">一年に一度の特別な夜を、</span><span class="nw">上質なフレンチとともに。</span></p>
+<a class="btn" href="#access">日時を選んで予約する<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<p class="note">3日間限定・完全予約制／WEB予約は24時間受付</p>
+</div>
+<div class="tree"><canvas role="img" aria-label="金と赤のオーナメントと電飾が輝くクリスマスツリー"></canvas></div>
+</div>
+<p class="tel">お電話でのご予約 <a href="tel:0312345678">03-1234-5678</a> <span class="nw">（11:00–21:00）</span></p>
+</section>
+
+<section class="band" id="concept">
+<svg class="flakes" style="right:2%;top:7%;color:#c89a45" viewBox="0 0 100 100" aria-hidden="true"><use href="#flake"/></svg>
+<div class="in con">
+<figure><img src="img/room.jpg" alt="暖炉とシャンデリア、クリスマスツリーのあるダイニング"></figure>
+<div><p class="en">Concept</p><h2>伝統と革新が織りなす、聖夜の晩餐</h2>
+<p>暖かな灯りと生演奏の音色に包まれる、非日常の空間。シェフ厳選の最高級食材を散りばめた、クリスマスだけの特別なフルコースをお届けします。</p>
+<p>大切な方との語らいが、温かな感動に満たされるひとときを。</p>
+<ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>全席キャンドルテーブル</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>生演奏の特別演出</li></ul></div>
+</div></section>
+
+<section class="band dark" id="menu">
+<svg class="flakes" style="left:3%;top:5%" viewBox="0 0 100 100" aria-hidden="true"><use href="#flake"/></svg><svg class="flakes" style="right:3%;bottom:6%" viewBox="0 0 100 100" aria-hidden="true"><use href="#flake"/></svg>
+<div class="in"><div class="head"><p class="en">Christmas limited menu</p><h2>クリスマス限定コース</h2></div>
+<div class="courses">
+<article class="course"><figure><img src="img/beef.jpg" alt="黒毛和牛フィレ肉とフォアグラのロッシーニ"></figure><div><h3>Menu de Noël</h3><p>聖夜の特別コース</p><p class="price">¥22,000<small>税・サ込／全8品</small></p>
+<ul><li>アミューズ・ブーシュ</li><li>オマール海老のポワレ</li><li>特選黒毛和牛フィレ肉とフォアグラのロッシーニ</li><li>聖夜のデザート</li></ul><a class="btn" href="#access" data-c="noel">このコースを予約する</a></div></article>
+<article class="course"><figure><img src="img/lobster.jpg" alt="オマール海老と黒トリュフをのせた黒毛和牛"></figure><div><h3>Menu Prestige</h3><p>プレミアム・ノエルコース</p><p class="price">¥28,000<small>税・サ込／全9品</small></p>
+<ul><li>乾杯グラスシャンパーニュ付き</li><li>窓際席確約</li><li>特選黒毛和牛とフォアグラ</li><li>オマール海老＆キャビアの逸品</li></ul><a class="btn" href="#access" data-c="prestige">このコースを予約する</a></div></article>
+</div>
+<details><summary>アレルギー・苦手な食材について</summary><p>食物アレルギーや苦手な食材がある場合は、ご予約の際にお知らせください。内容により、お電話で確認させていただくことがあります。</p></details>
+</div></section>
+
+<section class="band" id="plan"><div class="in"><div class="head"><p class="en">Special plans</p><h2><span class="nw">クリスマス限定</span><span class="nw">プランと特典</span></h2></div>
+<div class="plans">
+<article class="plan"><figure><img src="img/window.jpg" alt="夜景を望む窓際のペアシート" loading="lazy"></figure><h3>窓際ペアシート確約プラン</h3><p>街の灯りを眺める窓際の席を、おふたりのためにご用意します。</p></article>
+<article class="plan"><figure><img src="img/live.jpg" alt="バイオリンとハープの生演奏" loading="lazy"></figure><h3>生演奏クリスマスライブ</h3><p>バイオリンとハープの音色を、お食事とともに。</p></article>
+<article class="plan"><figure><img src="img/champagne.jpg" alt="シャンパーニュのボトルと2脚のグラス" loading="lazy"></figure><h3>早期予約特典</h3><p>11月30日までのご予約が対象です。</p></article>
+</div></div></section>
+
+<section class="band dark" id="ambiance"><div class="in"><div class="head"><p class="en">Ambiance</p><h2>温もりと華やぎに満ちた空間</h2></div>
+<div class="mos"><figure><img src="img/candles.jpg" alt="もみの枝に囲まれたキャンドル" loading="lazy"></figure><figure><img src="img/seat.jpg" alt="白いクロスのテーブル席" loading="lazy"></figure><figure><img src="img/night.jpg" alt="夜景の見える窓際席" loading="lazy"></figure><figure><img src="img/couple.jpg" alt="グラスを合わせるふたり" loading="lazy"></figure></div>
+</div></section>
+
+<section class="band dark" id="access"><div class="in"><div class="head"><p class="en">Reservation &amp; access</p><h2>ご予約・アクセス</h2></div>
+<div class="res">
+<form id="book">
+<fieldset><legend>ご来店日</legend><div class="opts">
+<label><input type="radio" name="day" id="d23" value="23"><span><b>12/23</b><i>水</i><i>ランチ</i></span></label>
+<label><input type="radio" name="day" id="d24" value="24" checked><span><b>12/24</b><i>木</i><i>ディナー</i></span></label>
+<label><input type="radio" name="day" id="d25" value="25"><span><b>12/25</b><i>金</i><i>ディナー</i></span></label></div></fieldset>
+<fieldset><legend>開始時刻</legend><div class="opts" id="times">
+<label><input type="radio" name="time" id="t1130" value="11:30"><span><b>11:30</b></span></label>
+<label><input type="radio" name="time" id="t1730" value="17:30" checked><span><b>17:30</b></span></label>
+<label><input type="radio" name="time" id="t2030" value="20:30"><span><b>20:30</b></span></label></div></fieldset>
+<div class="two"><div><label class="t" for="course">コース</label><select id="course"><option value="noel">Menu de Noël　¥22,000</option><option value="prestige">Menu Prestige　¥28,000</option></select></div>
+<div><label class="t" for="guests">人数</label><select id="guests"><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option><option value="4">4名</option><option value="5">5名</option><option value="6">6名</option></select></div></div>
+<p class="sum"><span>合計（税・サ込）</span><b id="total">¥44,000</b></p>
+<button class="btn">この内容で予約へ進む<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<div id="done" role="status"></div>
+</form>
+<div class="tree"><canvas aria-hidden="true"></canvas></div>
+</div>
+<div class="info"><dl><dt>お電話でのご予約（11:00–21:00）</dt><dd><a href="tel:0312345678">03-1234-5678</a></dd><dt>所在地</dt><dd>東京都港区麻布台1-2-3</dd></dl>
+<svg class="way" viewBox="0 0 520 170" role="img" aria-label="六本木駅から徒歩5分、麻布十番駅から徒歩7分"><g fill="none" stroke="#e0b663" stroke-width="3"><path d="M70 60H232M288 60H450" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="52" cy="60" r="13"/><circle cx="468" cy="60" r="13"/></g><path fill="#f6dfa9" d="M260 92c-20-24-28-34-28-48a28 28 0 0 1 56 0c0 14-8 24-28 48Z"/><circle cx="260" cy="44" r="10" fill="#560b18"/><g fill="#fbf7ee" text-anchor="middle" font-size="19" font-family="Shippori Mincho,serif"><text x="56" y="106">六本木駅</text><text x="462" y="106">麻布十番駅</text><text x="260" y="124" fill="#f6dfa9" font-size="21" font-family="Marcellus,serif">Le Château</text><text x="148" y="42">徒歩5分</text><text x="372" y="42">徒歩7分</text></g></svg></div>
+</div></section>
+</main>
+
+<footer><a class="logo" href="#top"><small>Restaurant</small>Le Château</a>
+<nav aria-label="フッター"><a href="#concept">Concept</a><a href="#menu">Menu</a><a href="#plan">Plan</a><a href="#ambiance">Ambiance</a><a href="#access">Access</a></nav>
+<p>東京都港区麻布台1-2-3　<span class="nw">03-1234-5678</span></p><p>店名・住所・電話番号・価格はデザイン確認用のサンプルです。</p><p>© 2026 Restaurant Le Château</p></footer>
+<div class="bar"><a href="tel:0312345678">電話する</a><a href="#access">日時を選んで予約</a></div>
+
+<script>
+{
+// 予約システムのURLを入れると、選択内容を付けてそのページへ進みます
+const BOOKING_URL='';
+const $=i=>document.getElementById(i),pick=n=>document.querySelector(`input[name=${n}]:checked`);
+const C={noel:['Menu de Noël',22000],prestige:['Menu Prestige',28000]},yen=n=>'¥'+n.toLocaleString('ja-JP');
+const sync=()=>{
+  const lunch=pick('day').value==='23';
+  for(const t of document.querySelectorAll('input[name=time]')){const ok=(t.value==='11:30')===lunch;t.disabled=!ok;t.parentNode.hidden=!ok}
+  if(!pick('time')||pick('time').disabled)$(lunch?'t1130':'t1730').checked=true;
+  $('total').textContent=yen(C[$('course').value][1]*$('guests').value);$('done').textContent='';
+};
+$('book').addEventListener('change',sync);sync();
+for(const a of document.querySelectorAll('[data-c]'))a.addEventListener('click',()=>{$('course').value=a.dataset.c;$('course').dispatchEvent(new Event('input',{bubbles:true}));sync()});
+$('book').addEventListener('submit',e=>{
+  e.preventDefault();const v={date:'2026-12-'+pick('day').value,time:pick('time').value,course:$('course').value,guests:$('guests').value};
+  if(BOOKING_URL){location.href=BOOKING_URL+'?'+new URLSearchParams(v);return}
+  $('done').textContent=`12月${pick('day').value}日 ${v.time}／${C[v.course][0]}／${v.guests}名様。まだ予約は確定していません。予約システムの接続前のため、お電話（03-1234-5678）で承ります。`;
+});
+
+// ---- クリスマスツリー（描き起こし） ----
+const TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion:reduce)');
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const sprite=(s,f)=>{const c=document.createElement('canvas');c.width=c.height=s;f(c.getContext('2d'),s/2);return c};
+const glow=(a,b)=>sprite(64,(g,r)=>{const q=g.createRadialGradient(r,r,0,r,r,r);q.addColorStop(0,'#fff');q.addColorStop(.13,a);q.addColorStop(.3,b+'77');q.addColorStop(1,b+'00');g.fillStyle=q;g.fillRect(0,0,64,64)});
+const ball=(a,b,c)=>sprite(64,(g,r)=>{const q=g.createRadialGradient(r*.68,r*.6,1,r,r,r*.95);q.addColorStop(0,'#fff');q.addColorStop(.16,a);q.addColorStop(.6,b);q.addColorStop(1,c);g.fillStyle=q;g.beginPath();g.arc(r,r,r*.94,0,TAU);g.fill()});
+const GL=[glow('#fff0b8','#ffb63d'),glow('#fff0b8','#ffb63d'),glow('#ffe9c9','#ff8a4a')];
+const BL=[ball('#ff8d8d','#c01630','#4d0410'),ball('#fff1bd','#d9a13b','#6d410a'),ball('#ffb0a8','#a50f26','#3b030c'),ball('#ffffff','#e5d3b4','#8a6c46')];
+// h:0=頂点 1=裾。段々の枝ぶりをつくる半径
+const rad=h=>{const n=7,k=h*n,f=k-Math.floor(k);return (.05+.95*h)*(.74+.26*f)};
+const needles=Array.from({length:3000},()=>{const h=Math.pow(R(),.62);return{h,a:R()*TAU,r:rad(h)*(.35+.65*Math.sqrt(R())),l:.6+R()*.8,t:R()*.7-.35}});
+const balls=Array.from({length:52},(_,i)=>{const h=.13+.85*Math.sqrt((i+.5)/52);return{h,a:i*2.39996,r:rad(h)*.96,k:i%4,s:.8+R()*.5}});
+const lamps=Array.from({length:330},(_,i)=>{const h=.04+.95*Math.pow((i+.5)/330,.62);return{h,a:h*TAU*6.5+(R()-.5)*.22,r:rad(h)*1.01,k:i%3,p:R()*TAU,s:.7+R()*.8}});
+const SH=['#04170f','#07241a','#0c3425','#134631','#1d5a3d','#2f7650'];
+
+function paint(cv,t,on){
+  const g=cv.getContext('2d'),d=cv.width/cv.clientWidth,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+  const T=Math.min(H*.76,W*1.2),B=T*.36,cx=W/2,top=(H-T*1.13)/2+T*.05,u=T/500,rot=t*.00022;
+  const at=(o,e)=>{const a=o.a+rot,z=Math.sin(a)*o.r;return[cx+Math.cos(a)*o.r*B*(e||1),top+o.h*T+z*B*.17,z]};
+  let q=g.createRadialGradient(cx,top+T*.55,0,cx,top+T*.55,Math.min(T*.62,W/2));q.addColorStop(0,'#f0a84a55');q.addColorStop(1,'#f0a84a00');g.fillStyle=q;g.fillRect(0,0,W,H);
+  g.fillStyle='#24030899';g.beginPath();g.ellipse(cx,top+T*1.085,B*1.12,B*.13,0,0,TAU);g.fill();
+  q=g.createLinearGradient(cx-14*u,0,cx+14*u,0);q.addColorStop(0,'#6b4022');q.addColorStop(1,'#2a1408');g.fillStyle=q;g.fillRect(cx-13*u,top+T*.95,26*u,T*.13);
+  // 枝葉：奥から手前へ6段階
+  const P=SH.map(()=>new Path2D());
+  for(const n of needles){const[x,y,z]=at(n),e=Math.cos(n.a+rot),f=z/(n.r||1),i=Math.max(0,Math.min(5,Math.floor((f*.5+.5)*4.2+(n.r/rad(n.h)-.5)*2.2-e*.7))),L=17*u*n.l*(.55+n.h*.7);
+    P[i].moveTo(x,y);P[i].lineTo(x+(e+n.t)*L,y+(.55+f*.28)*L)}
+  g.lineCap='round';P.forEach((p,i)=>{g.strokeStyle=SH[i];g.lineWidth=(5.4-i*.55)*u;g.stroke(p)});
+  for(const b of balls){const[x,y,z]=at(b);if(z<-.04)continue;const s=(9+9*b.h)*u*b.s*2;g.drawImage(BL[b.k],x-s/2,y-s*.3,s,s)}
+  for(const l of lamps){const[x,y,z]=at(l);if(z<-.1*l.r||1-l.h>on)continue;const w=.66+.34*Math.sin(t*.0021+l.p),s=(24+8*l.h)*u*l.s*(.7+.3*w);g.globalAlpha=w;g.drawImage(GL[l.k],x-s/2,y-s/2,s,s)}
+  g.globalAlpha=1;
+  // 贈りもの
+  for(const[x,w,h,a,b,c]of[[-.74,.4,.24,'#a3142a','#6d0a1a','#f0cd80'],[.36,.42,.2,'#d9b063','#a3762c','#7d0d1e'],[-.24,.3,.17,'#f4e8cf','#cbb68d','#a3142a'],[.05,.24,.28,'#17543d','#0b3526','#f0cd80']]){
+    const X=cx+x*B,Wd=w*B,Hh=h*B,Y=top+T*1.1-Hh;g.fillStyle=a;g.fillRect(X,Y,Wd,Hh);g.fillStyle=b;g.fillRect(X+Wd*.72,Y,Wd*.28,Hh);g.fillStyle=a;g.fillRect(X-2*u,Y-2*u,Wd+4*u,Hh*.2);g.fillStyle='#0002';g.fillRect(X,Y+Hh*.2-2*u,Wd,3*u);
+    g.fillStyle=c;g.fillRect(X+Wd*.43,Y-2*u,Wd*.14,Hh+2*u);g.beginPath();for(const s of[-1,1])g.ellipse(X+Wd/2+s*8*u,Y-7*u,10*u,5*u,s*-.5,0,TAU);g.fill()}
+  // 星
+  const sy=top-6*u,S=140*u*(.93+.07*Math.sin(t*.0015));g.drawImage(GL[0],cx-S/2,sy-S/2,S,S);
+  for(let i=0;i<10;i++){const p=(j)=>{const r=(j%2?10:25)*u,a=j*TAU/10-TAU/4;return[cx+Math.cos(a)*r,sy+Math.sin(a)*r]};g.fillStyle=i%2?'#e2a93f':'#fff0bd';g.beginPath();g.moveTo(cx,sy);g.lineTo(...p(i));g.lineTo(...p(i+1));g.fill()}
+}
+const trees=[...document.querySelectorAll('.tree canvas')].map(cv=>({cv,see:true,t0:0}));
+const size=o=>{const d=Math.min(devicePixelRatio||1,2);o.cv.width=Math.round(o.cv.clientWidth*d);o.cv.height=Math.round(o.cv.clientHeight*d);paint(o.cv,o.t||0,still.matches?1:o.on||.45)};
+const ro=new ResizeObserver(es=>{for(const e of es)size(trees.find(o=>o.cv===e.target))});
+const io=new IntersectionObserver(es=>{for(const e of es)trees.find(o=>o.cv===e.target).see=e.isIntersecting});
+for(const o of trees){ro.observe(o.cv);io.observe(o.cv)}
+let last=0;const loop=now=>{requestAnimationFrame(loop);if(still.matches||now-last<32)return;last=now;
+  for(const o of trees)if(o.see){o.t0||=now;o.t=now;o.on=.45+(now-o.t0)/2600;paint(o.cv,now,o.on)}};
+requestAnimationFrame(loop);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
